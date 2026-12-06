@@ -7,6 +7,7 @@
 - 100% Real Tone.js 48kHz Stereo Score + 35 earshot SFX + 1.00x Natural VO + Real Audio Word-Synced Karaoke Captions!
 """
 import argparse
+import html as html_lib
 import json
 import subprocess
 import time
@@ -35,20 +36,14 @@ def load_label_font(size: int):
 
 W, H, FPS = 1080, 1920, 30
 
-DANGER_WORDS = {
-    "berat", "begadang?", "begadang", "nggak", "salah", "total.", "total", "mati!", "mati",
-    "biru!", "biru", "kurang", "kopi.", "kopi", "mahal.", "mahal", "jangan", "checkout",
-    "dulu!", "murah", "rata", "pengap", "bocor", "nyangkut", "zonk"
-}
-GOLD_WORDS = {
-    "7", "jam", "2", "siang", "pedenya", "es", "susu", "beres!", "otak", "tidur", "dalam.",
-    "hp", "1", "pagi", "pagi,", "hormon", "gelap.", "gelap", "total,", "3d", "blackout",
-    "cekung", "100%", "30", "ribuan", "ribuan,", "keranjang", "kuning.", "kuning",
-    "bentar,", "rongga", "tali", "besok", "sadar", "sendiri,"
-}
+def esc(s: str) -> str:
+    return html_lib.escape(str(s), quote=True)
 
 
-def build_karaoke_groups(meta: dict) -> list[dict]:
+def build_karaoke_groups(meta: dict, ep_cfg: dict) -> list[dict]:
+    kw_cfg = ep_cfg.get("karaoke", {})
+    DANGER_WORDS = {str(x).lower() for x in kw_cfg.get("danger_words", [])}
+    GOLD_WORDS = {str(x).lower() for x in kw_cfg.get("gold_words", [])}
     groups = []
     for beat in meta["beats"]:
         if beat["id"] == "B03B_SNAP":
@@ -83,10 +78,20 @@ def build_karaoke_groups(meta: dict) -> list[dict]:
     return groups
 
 
-def generate_html(meta: dict) -> Path:
+def generate_html(meta: dict, ep_cfg: dict) -> Path:
     tmap = {b["id"]: b for b in meta["beats"]}
     trig = meta["triggers"]
-    groups = build_karaoke_groups(meta)
+    groups = build_karaoke_groups(meta, ep_cfg)
+    pl = ep_cfg["plates"]
+    pr = ep_cfg["products"]
+    sc = ep_cfg["scenes"]
+    s1, s2, s3a, s3b, s4, s5, s6, s7, s8 = (
+        sc["s1"], sc["s2"], sc["s3a"], sc["s3b"], sc["s4"], sc["s5"], sc["s6"], sc["s7"], sc["s8"]
+    )
+    axis_rows = s3a.get("axis_rows", ["HIGH", "MID-HI", "MID-LO", "OPTIMAL"])
+    detail_img_html = ""
+    if pr.get("detail") and (PROD_DIR / pr["detail"]).exists():
+        detail_img_html = f'<img src="{(PROD_DIR / pr["detail"]).as_uri()}" style="max-height:86px;opacity:0.95;" />' 
 
     cfg = {
         "total_s": meta["total_s"],
@@ -101,6 +106,7 @@ def generate_html(meta: dict) -> Path:
         "t_s8": meta["closing_start"],
         "trig": trig,
         "groups": groups,
+        "s1_top_status": s1["top_status"],
     }
 
     html = f"""<!DOCTYPE html>
@@ -359,7 +365,7 @@ html, body {{
 
   <!-- SCENE 1: FP-POV HOOK -->
   <div id="s1" class="scene">
-    <div id="s1-plate" class="plate-wrap"><img class="plate-img" src="{(PLATES_DIR / 'P1_HOOK_FP_POV.jpg').as_uri()}" /></div>
+    <div id="s1-plate" class="plate-wrap"><img class="plate-img" src="{(PLATES_DIR / pl['p1']).as_uri()}" /></div>
     <div class="scrim-top"></div><div class="scrim-bot"></div>
     <div id="s1-dash" class="glass">
       <div class="ring-box">
@@ -367,28 +373,28 @@ html, body {{
           <circle cx="59" cy="59" r="48" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="11" />
           <circle id="s1-ring" cx="59" cy="59" r="48" fill="none" stroke="#FF3B4E" stroke-width="11" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="60" transform="rotate(-90 59 59)" />
         </svg>
-        <div class="ring-val"><span id="s1-pct" style="color:#FF3B4E;">88%</span><span class="ring-lbl">ENERGI</span></div>
+        <div class="ring-val"><span id="s1-pct" style="color:#FF3B4E;">88%</span><span class="ring-lbl">{esc(s1["ring_label"])}</span></div>
       </div>
       <div class="s1-meta">
-        <div class="s1-top-row"><span class="dot dot-red"></span><span id="s1-clock">14:00 WIB  •  STATUS TUBUH</span></div>
-        <div class="s1-pills"><div class="mini-pill pill-ok">✓ TIDUR 7 JAM</div><div class="mini-pill pill-warn">⚠ DROP SIANG</div></div>
+        <div class="s1-top-row"><span class="dot dot-red"></span><span id="s1-clock">{esc(s1["top_status"])}</span></div>
+        <div class="s1-pills"><div class="mini-pill pill-ok">{esc(s1["pill_ok"])}</div><div class="mini-pill pill-warn">{esc(s1["pill_warn"])}</div></div>
       </div>
     </div>
   </div>
 
   <!-- SCENE 2: SWAGGER COFFEE -->
   <div id="s2" class="scene">
-    <div id="s2-plate" class="plate-wrap"><img class="plate-img" src="{(PLATES_DIR / 'P2_SWAGGER_COFFEE.jpg').as_uri()}" /></div>
+    <div id="s2-plate" class="plate-wrap"><img class="plate-img" src="{(PLATES_DIR / pl['p2']).as_uri()}" /></div>
     <div class="scrim-top"></div><div class="scrim-bot"></div>
     <div id="s2-stack">
       <div id="caf1" class="glass caf-card" style="opacity:0;">
-        <div class="caf-head"><div class="caf-app"><span class="dot dot-gold"></span> CAFFEINE LOG</div><div class="caf-time">14:05</div></div>
-        <div class="caf-title">ES KOPI SUSU #1</div><div class="caf-sub">+120 mg Kafein • "Ah santai..."</div>
+        <div class="caf-head"><div class="caf-app"><span class="dot dot-gold"></span> {esc(s2["card1_app"])}</div><div class="caf-time">{esc(s2["card1_time"])}</div></div>
+        <div class="caf-title">{esc(s2["card1_title"])}</div><div class="caf-sub">{esc(s2["card1_sub"])}</div>
         <div class="caf-bar-bg"><div id="caf1-bar" class="caf-bar-fill"></div></div>
       </div>
       <div id="caf2" class="glass-crimson caf-card" style="opacity:0;">
-        <div class="caf-head"><div class="caf-app" style="color:#FDA4AF;"><span class="dot dot-red"></span> OVERLOAD</div><div class="caf-time">14:30</div></div>
-        <div class="caf-title">ES KOPI SUSU #2</div><div class="caf-sub">+240 mg • Cuma nutupin capek!</div>
+        <div class="caf-head"><div class="caf-app" style="color:#FDA4AF;"><span class="dot dot-red"></span> {esc(s2["card2_app"])}</div><div class="caf-time">{esc(s2["card2_time"])}</div></div>
+        <div class="caf-title">{esc(s2["card2_title"])}</div><div class="caf-sub">{esc(s2["card2_sub"])}</div>
         <div class="caf-bar-bg"><div id="caf2-bar" class="caf-bar-fill"></div></div>
       </div>
     </div>
@@ -408,17 +414,17 @@ html, body {{
             <circle cx="56" cy="54" r="7" fill="#FF3B4E" />
           </svg>
           <div>
-            <div style="display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#94A3B8;letter-spacing:1.4px;"><span class="dot dot-red"></span> PEMINDAIAN FASE TIDUR</div>
-            <div style="font-family:'ArchivoBlack',sans-serif;font-size:32px;color:#F8F6F0;margin-top:4px;">DEEP SLEEP SCORE</div>
-            <div style="font-size:19px;font-weight:700;color:#FDA4AF;margin-top:4px;">Kortisol Aktif • Otak Belum Reset</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#94A3B8;letter-spacing:1.4px;"><span class="dot dot-red"></span> {esc(s3a["kicker"])}</div>
+            <div style="font-family:'ArchivoBlack',sans-serif;font-size:32px;color:#F8F6F0;margin-top:4px;">{esc(s3a["title"])}</div>
+            <div style="font-size:19px;font-weight:700;color:#FDA4AF;margin-top:4px;">{esc(s3a["subtitle"])}</div>
           </div>
         </div>
         <div id="s3a-num" class="s3a-score-num">84%</div>
       </div>
       <div class="glass s3a-chart-card">
         <div class="chart-top-bar">
-          <div style="font-family:'ArchivoBlack',sans-serif;font-size:21px;color:#E2E8F0;">HYPNOGRAM SEMALAM (7 JAM)</div>
-          <div class="legend-row"><span style="color:#34D399;">--- Ideal</span><span style="color:#FF3B4E;">━ Otak Lu</span></div>
+          <div style="font-family:'ArchivoBlack',sans-serif;font-size:21px;color:#E2E8F0;">{esc(s3a["chart_title"])}</div>
+          <div class="legend-row"><span style="color:#34D399;">{esc(s3a["legend_ideal"])}</span><span style="color:#FF3B4E;">{esc(s3a["legend_actual"])}</span></div>
         </div>
         <svg width="910" height="475" viewBox="0 0 910 475">
           <defs><filter id="glowRed"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
@@ -426,18 +432,18 @@ html, body {{
           <rect x="135" y="124" width="755" height="92" rx="10" fill="rgba(247,190,44,0.05)" />
           <rect x="135" y="228" width="755" height="92" rx="10" fill="rgba(56,189,248,0.05)" />
           <rect x="135" y="332" width="755" height="106" rx="10" fill="rgba(52,211,153,0.10)" stroke="rgba(52,211,153,0.32)" stroke-dasharray="8 6" stroke-width="2" />
-          <text x="12" y="74"  fill="#FDA4AF" font-size="22" font-weight="800">SIAGA</text>
-          <text x="12" y="178" fill="#FDE68A" font-size="22" font-weight="800">REM</text>
-          <text x="12" y="282" fill="#7DD3FC" font-size="22" font-weight="800">RINGAN</text>
-          <text x="12" y="392" fill="#34D399" font-size="22" font-weight="900">DEEP SLEEP</text>
+          <text x="12" y="74"  fill="#FDA4AF" font-size="22" font-weight="800">{esc(axis_rows[0])}</text>
+          <text x="12" y="178" fill="#FDE68A" font-size="22" font-weight="800">{esc(axis_rows[1])}</text>
+          <text x="12" y="282" fill="#7DD3FC" font-size="22" font-weight="800">{esc(axis_rows[2])}</text>
+          <text x="12" y="392" fill="#34D399" font-size="22" font-weight="900">{esc(axis_rows[3])}</text>
           <path d="M 145 72 C 210 72, 235 390, 325 395 C 415 400, 440 185, 515 185 C 585 185, 615 385, 705 385 C 795 385, 835 160, 880 120" fill="none" stroke="#34D399" stroke-width="4" stroke-dasharray="10 8" opacity="0.65" />
           <line x1="135" y1="322" x2="890" y2="322" stroke="#FF3B4E" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.55" />
-          <text x="560" y="310" fill="#FF3B4E" font-size="18" font-weight="800">✕ GAGAL TEMBUS FASE DEEP SLEEP</text>
+          <text x="560" y="310" fill="#FF3B4E" font-size="18" font-weight="800">{esc(s3a["fail_label"])}</text>
           <path id="actual-curve" d="M 145 78 C 205 78, 240 245, 310 248 C 375 250, 405 110, 475 118 C 540 126, 575 268, 645 256 C 710 245, 740 96, 805 104 C 845 110, 865 210, 880 198" fill="none" stroke="#FF3B4E" stroke-width="9" stroke-linecap="round" filter="url(#glowRed)" />
           <circle id="curve-dot" cx="145" cy="78" r="14" fill="#FFFFFF" stroke="#FF3B4E" stroke-width="6" />
         </svg>
       </div>
-      <div id="s3a-alert" class="alert-strip" style="opacity:0;"><span>⚠ STATUS: OTAK TETAP SIAGA (JUNK SLEEP)</span><span style="color:#F8F6F0;">0x RESET</span></div>
+      <div id="s3a-alert" class="alert-strip" style="opacity:0;"><span>{esc(s3a["alert_left"])}</span><span style="color:#F8F6F0;">{esc(s3a["alert_right"])}</span></div>
     </div>
   </div>
 
@@ -451,14 +457,14 @@ html, body {{
 
   <!-- SCENE 3B: SALAH TOTAL SLAM -->
   <div id="s3b" class="scene">
-    <div class="ticker-band top"><div id="tick-top" class="ticker-track">/// FAKTA NEUROSAINS /// BUKAN KURANG KOPI /// JUNK SLEEP TRAP /// FAKTA NEUROSAINS /// BUKAN KURANG KOPI ///</div></div>
-    <div id="s3b-center"><div class="mask-line"><span id="slam-w1" class="slam-word slam-dark">SALAH</span></div><div class="mask-line"><span id="slam-w2" class="slam-word slam-red">TOTAL.</span></div></div>
-    <div class="ticker-band bot"><div id="tick-bot" class="ticker-track">/// JUNK SLEEP TRAP /// 460nm BLUE LIGHT /// MELATONIN DROP /// JUNK SLEEP TRAP /// 460nm BLUE LIGHT ///</div></div>
+    <div class="ticker-band top"><div id="tick-top" class="ticker-track">{esc(s3b["ticker_top"])}</div></div>
+    <div id="s3b-center"><div class="mask-line"><span id="slam-w1" class="slam-word slam-dark">{esc(s3b["slam_line1"])}</span></div><div class="mask-line"><span id="slam-w2" class="slam-word slam-red">{esc(s3b["slam_line2"])}</span></div></div>
+    <div class="ticker-band bot"><div id="tick-bot" class="ticker-track">{esc(s3b["ticker_bot"])}</div></div>
   </div>
 
   <!-- SCENE 4: MIDNIGHT BLUE LIGHT -->
   <div id="s4" class="scene">
-    <div id="s4-plate" class="plate-wrap"><img class="plate-img" src="{(PLATES_DIR / 'P3_MIDNIGHT_TRAP_SHOCK.jpg').as_uri()}" /></div>
+    <div id="s4-plate" class="plate-wrap"><img class="plate-img" src="{(PLATES_DIR / pl['p3']).as_uri()}" /></div>
     <div class="scrim-top"></div><div class="scrim-bot"></div>
     <svg style="position:absolute;top:410px;left:350px;width:500px;height:420px;pointer-events:none;opacity:0.55;" viewBox="0 0 500 420">
       <path id="wave1" d="M 420 40 Q 340 90, 360 140 T 260 220 T 140 310 T 30 390" fill="none" stroke="#38BDF8" stroke-width="5" stroke-dasharray="18 14" />
@@ -466,10 +472,10 @@ html, body {{
     </svg>
     <div id="s4-hud" class="glass">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <div style="display:flex;align-items:center;gap:12px;font-family:'ArchivoBlack',sans-serif;font-size:23px;color:#7DD3FC;"><span class="dot dot-cyan"></span> 01:42 WIB  •  460nm CAHAYA BIRU</div>
+        <div style="display:flex;align-items:center;gap:12px;font-family:'ArchivoBlack',sans-serif;font-size:23px;color:#7DD3FC;"><span class="dot dot-cyan"></span> {esc(s4["hud_title"])}</div>
         <div id="s4-delta" style="font-family:'Anton',sans-serif;font-size:34px;color:#FF3B4E;">-0%</div>
       </div>
-      <div class="mel-bar-wrap"><div id="s4-mel-fill"></div><div id="s4-mel-text"><span>HORMON MELATONIN</span><span id="s4-mel-pct">100%</span></div></div>
+      <div class="mel-bar-wrap"><div id="s4-mel-fill"></div><div id="s4-mel-text"><span>{esc(s4["meter_label"])}</span><span id="s4-mel-pct">100%</span></div></div>
     </div>
   </div>
 
@@ -478,15 +484,15 @@ html, body {{
     <div id="s5-grid" class="grid-bg"></div>
     <div id="s5-stage">
       <div id="s5-c1" class="glass-crimson card-3d" style="opacity:0;">
-        <div class="card-tag" style="background:rgba(255,59,78,0.22);color:#FDA4AF;border:1.5px solid rgba(255,59,78,0.5);"><span class="dot dot-red"></span> MITOS YANG LU PERCAYA</div>
-        <div class="card-title" style="color:#F8F6F0;">BUKAN</div><div class="card-title" style="color:#FF3B4E;">KURANG KOPI</div>
-        <div id="s5-slash"></div><div id="s5-stamp">✕ SALAH</div>
+        <div class="card-tag" style="background:rgba(255,59,78,0.22);color:#FDA4AF;border:1.5px solid rgba(255,59,78,0.5);"><span class="dot dot-red"></span> {esc(s5["myth_tag"])}</div>
+        <div class="card-title" style="color:#F8F6F0;">{esc(s5["myth_line1"])}</div><div class="card-title" style="color:#FF3B4E;">{esc(s5["myth_line2"])}</div>
+        <div id="s5-slash"></div><div id="s5-stamp">{esc(s5["myth_stamp"])}</div>
       </div>
       <div id="s5-c2" class="glass-emerald card-3d" style="opacity:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;">
           <div style="flex:1;">
-            <div class="card-tag" style="background:rgba(52,211,153,0.18);color:#6EE7B7;border:1.5px solid rgba(52,211,153,0.45);"><span class="dot dot-green"></span> FAKTA BIOLOGIS OTAK</div>
-            <div class="card-title" style="color:#F8F6F0;font-size:88px;">OTAK BUTUH</div><div class="card-title" style="color:#F7BE2C;font-size:94px;">SINYAL GELAP</div>
+            <div class="card-tag" style="background:rgba(52,211,153,0.18);color:#6EE7B7;border:1.5px solid rgba(52,211,153,0.45);"><span class="dot dot-green"></span> {esc(s5["fact_tag"])}</div>
+            <div class="card-title" style="color:#F8F6F0;font-size:88px;">{esc(s5["fact_line1"])}</div><div class="card-title" style="color:#F7BE2C;font-size:94px;">{esc(s5["fact_line2"])}</div>
           </div>
           <div style="position:relative;width:190px;height:190px;flex-shrink:0;">
             <svg width="190" height="190" viewBox="0 0 190 190">
@@ -495,7 +501,7 @@ html, body {{
             </svg>
             <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
               <span id="s5-pct" style="font-family:'Anton',sans-serif;font-size:62px;color:#34D399;line-height:1;">18%</span>
-              <span style="font-size:15px;font-weight:800;color:#CBD5E1;letter-spacing:1.2px;">RECOVERY</span>
+              <span style="font-size:15px;font-weight:800;color:#CBD5E1;letter-spacing:1.2px;">{esc(s5["ring_label"])}</span>
             </div>
           </div>
         </div>
@@ -506,12 +512,12 @@ html, body {{
   <!-- ==================== NEW SCENE 6: REAL PRODUCT STUDIO STAGE + MID-ROLL CTA + OPEN LOOP ==================== -->
   <div id="s6" class="scene">
     <div id="s6-grid" class="grid-bg"></div>
-    <div id="s6-head-pill" class="glass"><span class="dot dot-gold"></span> BEDAH SOLUSI  •  MASKER TIDUR 3D BLACKOUT</div>
+    <div id="s6-head-pill" class="glass"><span class="dot dot-gold"></span> {esc(s6["head_pill"])}</div>
 
     <div id="s6-pedestal">
       <div id="s6-glow-disc"></div>
       <!-- REAL 1920px MATTE-BLACK 3D CONTOURED SLEEP MASK PHOTO (ZERO FAKE SVG ICON!) -->
-      <img id="s6-hero-mask" src="{(PROD_DIR / 'hero_3d_mask_cutout.png').as_uri()}" />
+      <img id="s6-hero-mask" src="{(PROD_DIR / pr['hero']).as_uri()}" />
 
       <!-- SVG Animated Leader Lines onto Real Physical Product Features -->
       <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 968 590">
@@ -531,25 +537,25 @@ html, body {{
 
       <!-- Callout Card 1: Concave 3D Eye Cup -->
       <div id="ptr1-card" class="ptr-card" style="left: 10px; top: 36px; width: 390px;">
-        <div class="ptr-title"><span class="dot dot-cyan"></span> CEKUNGAN MATA 3D</div>
-        <div class="ptr-sub">Nggak neken kelopak & bulu mata</div>
+        <div class="ptr-title"><span class="dot dot-cyan"></span> {esc(s6["ptr1_title"])}</div>
+        <div class="ptr-sub">{esc(s6["ptr1_sub"])}</div>
       </div>
 
       <!-- Callout Card 2: Contoured Nose Seal -->
       <div id="ptr2-card" class="ptr-card" style="right: 26px; bottom: 26px; width: 390px; border-color: rgba(247,190,44,0.75);">
-        <div class="ptr-title" style="color:#FDE68A;"><span class="dot dot-gold"></span> SEAL HIDUNG RAPAT</div>
-        <div class="ptr-sub">Blokir 100% celah cahaya</div>
+        <div class="ptr-title" style="color:#FDE68A;"><span class="dot dot-gold"></span> {esc(s6["ptr2_title"])}</div>
+        <div class="ptr-sub">{esc(s6["ptr2_sub"])}</div>
       </div>
     </div>
 
     <!-- MID-ROLL SOFT CTA BAR (Detik ~52s -> Retracts when Open Loop Stop slams at 56.6s!) -->
     <div id="s6-mid-bar" class="glass-gold">
       <div>
-        <div style="font-size:17px;font-weight:800;color:#F7BE2C;letter-spacing:1px;">★★★★★ 4.9  •  TERBUKTI RAPAT</div>
-        <div style="font-family:'Anton',sans-serif;font-size:48px;color:#34D399;line-height:1.05;margin-top:2px;">Rp 30 RIBUAN</div>
+        <div style="font-size:17px;font-weight:800;color:#F7BE2C;letter-spacing:1px;">{esc(s6["rating_line"])}</div>
+        <div style="font-family:'Anton',sans-serif;font-size:48px;color:#34D399;line-height:1.05;margin-top:2px;">{esc(s6["price_text"])}</div>
       </div>
       <div id="s6-cta-btn">
-        <span>KERANJANG KUNING</span>
+        <span>{esc(s6["cta_btn"])}</span>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 4v14m0 0l-6-6m6 6l6-6" stroke="#0B0E17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
     </div>
@@ -558,8 +564,8 @@ html, body {{
     <div id="s6-stop-banner" class="glass-crimson">
       <div style="width:62px;height:62px;border-radius:16px;background:#FF3B4E;display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-size:42px;color:#FFF;flex-shrink:0;">!</div>
       <div>
-        <div style="font-family:'ArchivoBlack',sans-serif;font-size:21px;color:#FDA4AF;letter-spacing:1px;">BENTAR DULU!</div>
-        <div style="font-family:'Anton',sans-serif;font-size:46px;color:#FFFFFF;line-height:1.05;letter-spacing:1px;">JANGAN ASAL CHECKOUT DULU</div>
+        <div style="font-family:'ArchivoBlack',sans-serif;font-size:21px;color:#FDA4AF;letter-spacing:1px;">{esc(s6["stop_kicker"])}</div>
+        <div style="font-family:'Anton',sans-serif;font-size:46px;color:#FFFFFF;line-height:1.05;letter-spacing:1px;">{esc(s6["stop_title"])}</div>
       </div>
     </div>
   </div>
@@ -569,20 +575,20 @@ html, body {{
     <div id="s7-grid" class="grid-bg"></div>
     <div id="s7-wrap">
       <div style="display:flex;align-items:center;gap:12px;font-family:'ArchivoBlack',sans-serif;font-size:24px;color:#F7BE2C;letter-spacing:1px;">
-        <span class="dot dot-gold"></span> PANDUAN ANTI-ZONK SEBELUM BELI
+        <span class="dot dot-gold"></span> {esc(s7["header"])}
       </div>
 
       <!-- TOP CARD: REAL CHEAP FLAT MASK (AVOID!) -->
       <div id="s7-bad" class="glass-crimson cmp-card" style="opacity:0;">
         <div class="cmp-photo-box">
-          <img src="{(PROD_DIR / 'cutout_flat_mask.png').as_uri()}" />
-          <div id="s7-zonk-stamp">✕ ZONK</div>
+          <img src="{(PROD_DIR / pr['zonk']).as_uri()}" />
+          <div id="s7-zonk-stamp">{esc(s7["bad_stamp"])}</div>
         </div>
         <div class="cmp-info">
-          <div class="cmp-badge" style="background:rgba(255,59,78,0.24);color:#FDA4AF;border:1.5px solid rgba(255,59,78,0.55);">✕ HINDARI TIPE INI</div>
-          <div class="cmp-h" style="color:#FF6B7B;">MASKER RATA MURAH</div>
-          <div class="cmp-pt" style="color:#FECDD3;">✕ Neken mata & bikin pengap</div>
-          <div class="cmp-pt" style="color:#FECDD3;">✕ Cahaya bocor dari pinggir hidung</div>
+          <div class="cmp-badge" style="background:rgba(255,59,78,0.24);color:#FDA4AF;border:1.5px solid rgba(255,59,78,0.55);">{esc(s7["bad_badge"])}</div>
+          <div class="cmp-h" style="color:#FF6B7B;">{esc(s7["bad_title"])}</div>
+          <div class="cmp-pt" style="color:#FECDD3;">{esc(s7["bad_pt1"])}</div>
+          <div class="cmp-pt" style="color:#FECDD3;">{esc(s7["bad_pt2"])}</div>
         </div>
       </div>
 
@@ -590,13 +596,13 @@ html, body {{
       <div id="s7-good" class="glass-emerald cmp-card" style="opacity:0;">
         <div class="cmp-photo-box" style="flex-direction:column;gap:8px;">
           <img src="{(PROD_DIR / 'hero_3d_mask_cutout.png').as_uri()}" style="max-height:112px;" />
-          <img src="{(PROD_DIR / 'cutout_manta_1400.png').as_uri()}" style="max-height:86px;opacity:0.95;" />
+          {detail_img_html}
         </div>
         <div class="cmp-info">
-          <div class="cmp-badge" style="background:rgba(52,211,153,0.22);color:#6EE7B7;border:1.5px solid rgba(52,211,153,0.55);">✓ PILIH YANG INI</div>
-          <div class="cmp-h" style="color:#34D399;">RONGGA 3D + TALI HALUS</div>
-          <div class="cmp-pt" style="color:#D1FAE5;">✓ Cekungan mata lega (bebas kedip)</div>
-          <div class="cmp-pt" style="color:#D1FAE5;">✓ Tali elastis nggak nyangkut rambut</div>
+          <div class="cmp-badge" style="background:rgba(52,211,153,0.22);color:#6EE7B7;border:1.5px solid rgba(52,211,153,0.55);">{esc(s7["good_badge"])}</div>
+          <div class="cmp-h" style="color:#34D399;">{esc(s7["good_title"])}</div>
+          <div class="cmp-pt" style="color:#D1FAE5;">{esc(s7["good_pt1"])}</div>
+          <div class="cmp-pt" style="color:#D1FAE5;">{esc(s7["good_pt2"])}</div>
         </div>
       </div>
     </div>
@@ -604,9 +610,9 @@ html, body {{
 
   <!-- ==================== NEW SCENE 8: TRUE FULL-CIRCLE MORNING VICTORY ENDING ==================== -->
   <div id="s8" class="scene">
-    <div id="s8-plate" class="plate-wrap"><img class="plate-img" src="{(PLATES_DIR / 'P4_MORNING_VICTORY_BRIDGE.jpg').as_uri()}" /></div>
+    <div id="s8-plate" class="plate-wrap"><img class="plate-img" src="{(PLATES_DIR / pl['p4']).as_uri()}" /></div>
     <div class="scrim-top"></div><div class="scrim-bot"></div>
-    <div id="s8-top" class="glass"><span class="dot dot-green"></span> 06:00 WIB  •  DEEP SLEEP 91% ✓</div>
+    <div id="s8-top" class="glass"><span class="dot dot-green"></span> {esc(s8["top_pill"])}</div>
 
     <!-- Full-Circle Callback Card matching Scene 1's 14:00 WIB widget -> NOW 91% EMERALD & 0 KOPI! -->
     <div id="s8-callback" class="glass-emerald">
@@ -615,12 +621,12 @@ html, body {{
           <circle cx="59" cy="59" r="48" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="11" />
           <circle id="s8-ring" cx="59" cy="59" r="48" fill="none" stroke="#34D399" stroke-width="11" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="27" transform="rotate(-90 59 59)" />
         </svg>
-        <div class="ring-val"><span id="s8-pct" style="color:#34D399;font-size:36px;">91%</span><span class="ring-lbl">ENERGI</span></div>
+        <div class="ring-val"><span id="s8-pct" style="color:#34D399;font-size:36px;">91%</span><span class="ring-lbl">{esc(s8["ring_label"])}</span></div>
       </div>
       <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
-        <div style="font-family:'ArchivoBlack',sans-serif;font-size:21px;color:#6EE7B7;letter-spacing:0.6px;">14:00 WIB BESOK</div>
-        <div style="font-family:'Anton',sans-serif;font-size:40px;color:#FFFFFF;line-height:1;">SEGAR TANPA TAMBAH KOPI</div>
-        <div style="font-size:16px;font-weight:800;color:#CBD5E1;">✓ HP di luar kasur  •  ✓ Gelap total</div>
+        <div style="font-family:'ArchivoBlack',sans-serif;font-size:21px;color:#6EE7B7;letter-spacing:0.6px;">{esc(s8["cb_kicker"])}</div>
+        <div style="font-family:'Anton',sans-serif;font-size:40px;color:#FFFFFF;line-height:1;">{esc(s8["cb_title"])}</div>
+        <div style="font-size:16px;font-weight:800;color:#CBD5E1;">{esc(s8["cb_sub"])}</div>
       </div>
     </div>
   </div>
@@ -712,7 +718,7 @@ window.renderAt = function(t) {{
     const rEl = document.getElementById('s1-ring');
     rEl.style.stroke = ringCol;
     rEl.style.strokeDashoffset = (301.6 * (1 - pct / 100)).toFixed(1);
-    document.getElementById('s1-clock').textContent = `14${{(Math.floor(t*2)%2===0)?':':' '}}00 WIB  •  STATUS TUBUH`;
+    document.getElementById('s1-clock').textContent = CFG.s1_top_status;
   }}
   else if (t < CFG.t_b3a) {{
     showOnly('s2');
@@ -1017,7 +1023,8 @@ def run_full_render(html_p: Path, meta: dict):
     total_s = float(meta["total_s"])
     total_frames = int(round(total_s * FPS))
     mid = total_frames // 2
-    out_mp4 = OUT_DIR / "03_SAMPLE_SHORT_9x16_V3_AFFILIATE_MIDROLL_MASTER.mp4"
+    slug = meta.get("episode_slug", BASE_DIR.name)
+    out_mp4 = OUT_DIR / f"{slug}_V3_MASTER.mp4"
     master_wav = V3_AUDIO / "master_v3.wav"
     c1 = V3_MOTION / "_chunk1.mp4"
     c2 = V3_MOTION / "_chunk2.mp4"
@@ -1088,10 +1095,14 @@ def main():
     V3_MOTION.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
+    cfg_p = BASE_DIR / "episode_config.json"
+    if not cfg_p.exists():
+        raise FileNotFoundError(f"Missing {cfg_p}! Clone episode_config.example.json first.")
+    ep_cfg = json.loads(cfg_p.read_text(encoding="utf-8"))
     meta = json.loads((V3_AUDIO / "word_sync_v3.json").read_text(encoding="utf-8"))
     if float(meta["total_s"]) > 100.0:
         raise RuntimeError(f"HARD CAP VIOLATION: total_s={meta['total_s']}s exceeds 1m40s!")
-    html_p = generate_html(meta)
+    html_p = generate_html(meta, ep_cfg)
     if args.spotcheck:
         run_spotcheck(html_p, meta)
     else:

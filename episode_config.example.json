@@ -1,0 +1,189 @@
+{
+  "episode_slug": "EP01_masker_tidur_3d_blackout",
+  "voice_name": "Fenrir",
+  "voice_persona": "Speak in 100% natural, contemporary Jakarta/Indonesian casual storytelling voice talking straight to a friend using 'lu'. Comfortable, clear, natural human pacing (NOT rushed!). ZERO TV infomercial shouting, ZERO robotic cadence. NEVER say 'POV'. ",
+  "plates": {
+    "p1": "P1_HOOK_FP_POV.jpg",
+    "p2": "P2_SWAGGER_COFFEE.jpg",
+    "p3": "P3_MIDNIGHT_TRAP_SHOCK.jpg",
+    "p4": "P4_MORNING_VICTORY_BRIDGE.jpg"
+  },
+  "products": {
+    "hero": "hero_3d_mask_cutout.png",
+    "zonk": "cutout_flat_mask.png",
+    "detail": "cutout_manta_1400.png"
+  },
+  "karaoke": {
+    "danger_words": [
+      "berat", "begadang?", "begadang", "nggak", "salah", "total.", "total", "mati!", "mati",
+      "biru!", "biru", "kurang", "kopi.", "kopi", "mahal.", "mahal", "jangan", "checkout",
+      "dulu!", "murah", "rata", "pengap", "bocor", "nyangkut", "zonk"
+    ],
+    "gold_words": [
+      "7", "jam", "2", "siang", "pedenya", "es", "susu", "beres!", "otak", "tidur", "dalam.",
+      "hp", "1", "pagi", "pagi,", "hormon", "gelap.", "gelap", "total,", "3d", "blackout",
+      "cekung", "100%", "30", "ribuan", "ribuan,", "keranjang", "kuning.", "kuning",
+      "bentar,", "rongga", "tali", "besok", "sadar", "sendiri,"
+    ]
+  },
+  "beats": [
+    {
+      "id": "B01_HOOK",
+      "pre_gap": 0.12,
+      "text": "Lu tidur tujuh jam semalem, tapi jam dua siang mata lu masih berat kayak habis begadang?",
+      "style": "Tone: Warm curious hook leaning in gently, natural emphasis on 'tujuh jam' and 'masih berat'."
+    },
+    {
+      "id": "B02_SWAGGER",
+      "pre_gap": 0.16,
+      "text": "Terus dengan pedenya lu bilang, ah santai, tinggal tambah satu gelas es kopi susu lagi, beres!",
+      "style": "Tone: Confident, slightly cocky playful teasing with a light natural smirk on 'ah santai' and 'beres!'."
+    },
+    {
+      "id": "B03A_BUILD",
+      "pre_gap": 0.18,
+      "text": "Padahal otak lu semalem sama sekali nggak masuk fase tidur dalam.",
+      "style": "Tone: Lower voice, closer to mic, creeping serious tension slowing gently on 'nggak masuk fase tidur dalam'."
+    },
+    {
+      "id": "B03B_SNAP",
+      "pre_gap": 0.70,
+      "text": "Salah total.",
+      "style": "Tone: Razor-sharp, crisp, decisive deadpan punch right out of 0.70s silence."
+    },
+    {
+      "id": "B04_SHOCK",
+      "pre_gap": 0.20,
+      "text": "Gara-gara layar hape yang nempel di muka lu jam satu pagi, hormon tidur lu langsung mati ditembak cahaya biru!",
+      "style": "Tone: Urgent shocked reveal, heightened energy and crisp punch on 'jam satu pagi' and 'langsung mati ditembak cahaya biru!'."
+    },
+    {
+      "id": "B05_REALIZE",
+      "pre_gap": 0.18,
+      "text": "Bukan kurang kopi. Otak lu cuma nggak pernah dikasih sinyal gelap.",
+      "style": "Tone: Calm, heavy, clear realization with a short natural human pause after 'Bukan kurang kopi.'."
+    },
+    {
+      "id": "B06A_DEMO",
+      "pre_gap": 0.24,
+      "text": "Nah, kalau kamar lu nggak bisa gelap total, solusinya bukan beli gorden mahal. Pakai aja masker tidur tiga D blackout kayak gini. Bagian matanya cekung jadi nggak neken kelopak mata, terus bantalan hidungnya nutup celah cahaya sampai seratus persen gelap.",
+      "style": "Tone: Helpful, sharp, practical friend showing a real solution calmly. Clear emphasis on 'bukan beli gorden mahal', 'cekung', and 'seratus persen gelap'."
+    },
+    {
+      "id": "B06B_MIDCTA",
+      "pre_gap": 0.20,
+      "text": "Harganya cuma tiga puluh ribuan, link yang bahannya beneran rapat udah gw taruh di keranjang kuning. Tapi bentar, jangan langsung checkout dulu!",
+      "style": "Tone: Relaxed, trustworthy casual mention on 'keranjang kuning' (ZERO pushy sales shout!), then SUDDEN playful urgent stop/brake on 'Tapi bentar, jangan langsung checkout dulu!'."
+    },
+    {
+      "id": "B07_ANTIZONK",
+      "pre_gap": 0.22,
+      "text": "Banyak masker tidur murah yang bentuknya rata kayak kain biasa. Itu malah bikin mata lu pengap dan cahaya tetap bocor dari pinggir hidung. Pastikan yang lu pilih punya rongga tiga D dan tali yang nggak nyangkut di rambut.",
+      "style": "Tone: Honest, protective consumer-advice tone ('biar lu nggak zonk'). Clear contrast between cheap flat version vs proper contoured version."
+    },
+    {
+      "id": "B08_CLOSING",
+      "pre_gap": 0.26,
+      "text": "Coba biasain taruh hape di luar kasur dan kasih mata lu gelap total semalem aja. Besok jam dua siang lu bakal sadar sendiri, ternyata selama ini lu nggak butuh kopi sebanyak itu.",
+      "style": "Tone: Warm, calm, confident, satisfying full-circle conclusion tying back to beat 1 with zero needy CTA."
+    }
+  ],
+  "triggers": {
+    "b1_clock":  { "beat": "B01_HOOK",     "keywords": ["jam", "2", "siang"],            "fallback": 0.35 },
+    "b2_santai": { "beat": "B02_SWAGGER",  "keywords": ["santai", "bilang"],             "fallback": 0.35 },
+    "b2_kopi":   { "beat": "B02_SWAGGER",  "keywords": ["kopi", "susu"],                 "fallback": 0.68 },
+    "b2_beres":  { "beat": "B02_SWAGGER",  "keywords": ["beres"],                        "fallback": 0.88 },
+    "b4_hp":     { "beat": "B04_SHOCK",    "keywords": ["hp", "hape", "layar"],          "fallback": 0.18 },
+    "b4_mati":   { "beat": "B04_SHOCK",    "keywords": ["mati", "biru"],                 "fallback": 0.76 },
+    "b5_otak":   { "beat": "B05_REALIZE",  "keywords": ["otak", "sinyal"],               "fallback": 0.40 },
+    "b6_masker": { "beat": "B06A_DEMO",    "keywords": ["masker", "pakai"],              "fallback": 0.22 },
+    "b6_cekung": { "beat": "B06A_DEMO",    "keywords": ["cekung", "kelopak"],            "fallback": 0.48 },
+    "b6_hidung": { "beat": "B06A_DEMO",    "keywords": ["hidung", "bantalan"],           "fallback": 0.72 },
+    "b6_cta":    { "beat": "B06B_MIDCTA",  "keywords": ["keranjang", "kuning", "link"],  "fallback": 0.42 },
+    "b6_stop":   { "beat": "B06B_MIDCTA",  "keywords": ["bentar", "jangan", "checkout"], "fallback": 0.72 },
+    "b7_bocor":  { "beat": "B07_ANTIZONK", "keywords": ["pengap", "bocor"],              "fallback": 0.40 },
+    "b7_pilih":  { "beat": "B07_ANTIZONK", "keywords": ["pastikan", "rongga"],           "fallback": 0.65 },
+    "b8_besok":  { "beat": "B08_CLOSING",  "keywords": ["besok", "dua", "2"],            "fallback": 0.52 }
+  },
+  "scenes": {
+    "s1": {
+      "ring_label": "ENERGI",
+      "top_status": "14:00 WIB  •  STATUS TUBUH",
+      "pill_ok": "✓ TIDUR 7 JAM",
+      "pill_warn": "⚠ DROP SIANG"
+    },
+    "s2": {
+      "card1_app": "CAFFEINE LOG",
+      "card1_time": "14:05",
+      "card1_title": "ES KOPI SUSU #1",
+      "card1_sub": "+120 mg Kafein • \"Ah santai...\"",
+      "card2_app": "OVERLOAD",
+      "card2_time": "14:30",
+      "card2_title": "ES KOPI SUSU #2",
+      "card2_sub": "+240 mg • Cuma nutupin capek!"
+    },
+    "s3a": {
+      "kicker": "PEMINDAIAN FASE TIDUR",
+      "title": "DEEP SLEEP SCORE",
+      "subtitle": "Kortisol Aktif • Otak Belum Reset",
+      "chart_title": "HYPNOGRAM SEMALAM (7 JAM)",
+      "legend_ideal": "--- Ideal",
+      "legend_actual": "━ Otak Lu",
+      "axis_rows": ["SIAGA", "REM", "RINGAN", "DEEP SLEEP"],
+      "fail_label": "✕ GAGAL TEMBUS FASE DEEP SLEEP",
+      "alert_left": "⚠ STATUS: OTAK TETAP SIAGA (JUNK SLEEP)",
+      "alert_right": "0x RESET"
+    },
+    "s3b": {
+      "ticker_top": "/// FAKTA NEUROSAINS /// BUKAN KURANG KOPI /// JUNK SLEEP TRAP /// FAKTA NEUROSAINS /// BUKAN KURANG KOPI ///",
+      "slam_line1": "SALAH",
+      "slam_line2": "TOTAL.",
+      "ticker_bot": "/// JUNK SLEEP TRAP /// 460nm BLUE LIGHT /// MELATONIN DROP /// JUNK SLEEP TRAP /// 460nm BLUE LIGHT ///"
+    },
+    "s4": {
+      "hud_title": "01:42 WIB  •  460nm CAHAYA BIRU",
+      "meter_label": "HORMON MELATONIN"
+    },
+    "s5": {
+      "myth_tag": "MITOS YANG LU PERCAYA",
+      "myth_line1": "BUKAN",
+      "myth_line2": "KURANG KOPI",
+      "myth_stamp": "✕ SALAH",
+      "fact_tag": "FAKTA BIOLOGIS OTAK",
+      "fact_line1": "OTAK BUTUH",
+      "fact_line2": "SINYAL GELAP",
+      "ring_label": "RECOVERY"
+    },
+    "s6": {
+      "head_pill": "BEDAH SOLUSI  •  MASKER TIDUR 3D BLACKOUT",
+      "ptr1_title": "CEKUNGAN MATA 3D",
+      "ptr1_sub": "Nggak neken kelopak & bulu mata",
+      "ptr2_title": "SEAL HIDUNG RAPAT",
+      "ptr2_sub": "Blokir 100% celah cahaya",
+      "rating_line": "★★★★★ 4.9  •  TERBUKTI RAPAT",
+      "price_text": "Rp 30 RIBUAN",
+      "cta_btn": "KERANJANG KUNING",
+      "stop_kicker": "BENTAR DULU!",
+      "stop_title": "JANGAN ASAL CHECKOUT DULU"
+    },
+    "s7": {
+      "header": "PANDUAN ANTI-ZONK SEBELUM BELI",
+      "bad_badge": "✕ HINDARI TIPE INI",
+      "bad_title": "MASKER RATA MURAH",
+      "bad_pt1": "✕ Neken mata & bikin pengap",
+      "bad_pt2": "✕ Cahaya bocor dari pinggir hidung",
+      "bad_stamp": "✕ ZONK",
+      "good_badge": "✓ PILIH YANG INI",
+      "good_title": "RONGGA 3D + TALI HALUS",
+      "good_pt1": "✓ Cekungan mata lega (bebas kedip)",
+      "good_pt2": "✓ Tali elastis nggak nyangkut rambut"
+    },
+    "s8": {
+      "top_pill": "06:00 WIB  •  DEEP SLEEP 91% ✓",
+      "ring_label": "ENERGI",
+      "cb_kicker": "14:00 WIB BESOK",
+      "cb_title": "SEGAR TANPA TAMBAH KOPI",
+      "cb_sub": "✓ HP di luar kasur  •  ✓ Gelap total"
+    }
+  }
+}
