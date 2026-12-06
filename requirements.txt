@@ -1,0 +1,10 @@
+playwright>=1.45.0
+Pillow>=10.0.0
+numpy>=1.26.0
+# Optional (recommended for complex non-white product photo backgrounds):
+# rembg>=2.0.59
+#
+# Required System CLIs:
+# - ffmpeg & ffprobe (48kHz audio mastering, libx264 CRF 20/21 render, ebur128/blackdetect/freezedetect QA)
+# - earshot CLI (Film Kit + causal diegetic foley SFX)
+# - Playwright Chromium: run `python -m playwright install chromium`

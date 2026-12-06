@@ -1,0 +1,1154 @@
+{
+  "total_s": 87.905,
+  "fps": 30,
+  "total_frames": 2637,
+  "drop_start": 18.06,
+  "drop_end": 18.76,
+  "demo_start": 32.26,
+  "antizonk_start": 58.845,
+  "closing_start": 72.02,
+  "triggers": {
+    "b1_clock": 1.03,
+    "b2_santai": 8.035,
+    "b2_kopi": 10.835,
+    "b2_beres": 12.135,
+    "b4_hp": 20.99,
+    "b4_mati": 25.19,
+    "b5_otak": 28.965,
+    "b6_masker": 34.7,
+    "b6_cta": 52.06,
+    "b6_cekung": 41.97,
+    "b6_hidung": 45.33,
+    "b6_stop": 56.62,
+    "b7_bocor": 64.175,
+    "b7_pilih": 67.735,
+    "b8_besok": 79.69
+  },
+  "beats": [
+    {
+      "id": "B01_HOOK",
+      "wav": "audio/vo_1x/B01_HOOK.wav",
+      "start": 0.12,
+      "end": 5.995,
+      "dur": 5.875,
+      "pre_gap": 0.12,
+      "text": "Lu tidur tujuh jam semalem, tapi jam dua siang mata lu masih berat kayak habis begadang?",
+      "words": [
+        {
+          "w": "Lu",
+          "s": 0.12,
+          "e": 0.33
+        },
+        {
+          "w": "tidur",
+          "s": 0.33,
+          "e": 0.67
+        },
+        {
+          "w": "7",
+          "s": 0.67,
+          "e": 1.03
+        },
+        {
+          "w": "jam",
+          "s": 1.03,
+          "e": 1.29
+        },
+        {
+          "w": "semalem,",
+          "s": 1.29,
+          "e": 1.87
+        },
+        {
+          "w": "tapi",
+          "s": 2.45,
+          "e": 2.75
+        },
+        {
+          "w": "jam",
+          "s": 2.75,
+          "e": 2.97
+        },
+        {
+          "w": "2",
+          "s": 2.97,
+          "e": 3.27
+        },
+        {
+          "w": "siang",
+          "s": 3.27,
+          "e": 3.63
+        },
+        {
+          "w": "mata",
+          "s": 3.63,
+          "e": 3.89
+        },
+        {
+          "w": "lu",
+          "s": 3.89,
+          "e": 4.07
+        },
+        {
+          "w": "masih",
+          "s": 4.07,
+          "e": 4.33
+        },
+        {
+          "w": "berat",
+          "s": 4.33,
+          "e": 4.75
+        },
+        {
+          "w": "kayak",
+          "s": 4.75,
+          "e": 5.01
+        },
+        {
+          "w": "habis",
+          "s": 5.01,
+          "e": 5.27
+        },
+        {
+          "w": "begadang?",
+          "s": 5.27,
+          "e": 5.85
+        }
+      ]
+    },
+    {
+      "id": "B02_SWAGGER",
+      "wav": "audio/vo_1x/B02_SWAGGER.wav",
+      "start": 6.155,
+      "end": 12.85,
+      "dur": 6.695,
+      "pre_gap": 0.16,
+      "text": "Terus dengan pedenya lu bilang, ah santai, tinggal tambah satu gelas es kopi susu lagi, beres!",
+      "words": [
+        {
+          "w": "Terus",
+          "s": 6.155,
+          "e": 6.475
+        },
+        {
+          "w": "dengan",
+          "s": 6.475,
+          "e": 6.715
+        },
+        {
+          "w": "pedenya",
+          "s": 6.715,
+          "e": 7.175
+        },
+        {
+          "w": "lu",
+          "s": 7.175,
+          "e": 7.375
+        },
+        {
+          "w": "bilang",
+          "s": 7.375,
+          "e": 7.715
+        },
+        {
+          "w": "ah",
+          "s": 8.035,
+          "e": 8.335
+        },
+        {
+          "w": "santai",
+          "s": 8.735,
+          "e": 9.435
+        },
+        {
+          "w": "tinggal",
+          "s": 9.735,
+          "e": 10.035
+        },
+        {
+          "w": "tambah",
+          "s": 10.035,
+          "e": 10.335
+        },
+        {
+          "w": "satu",
+          "s": 10.335,
+          "e": 10.535
+        },
+        {
+          "w": "gelas",
+          "s": 10.535,
+          "e": 10.835
+        },
+        {
+          "w": "es",
+          "s": 10.835,
+          "e": 11.035
+        },
+        {
+          "w": "kopi",
+          "s": 11.035,
+          "e": 11.235
+        },
+        {
+          "w": "susu",
+          "s": 11.235,
+          "e": 11.535
+        },
+        {
+          "w": "lagi",
+          "s": 11.535,
+          "e": 11.835
+        },
+        {
+          "w": "beres",
+          "s": 12.135,
+          "e": 12.85
+        }
+      ]
+    },
+    {
+      "id": "B03A_BUILD",
+      "wav": "audio/vo_1x/B03A_BUILD.wav",
+      "start": 13.03,
+      "end": 18.06,
+      "dur": 5.03,
+      "pre_gap": 0.18,
+      "text": "Padahal otak lu semalem sama sekali nggak masuk fase tidur dalam.",
+      "words": [
+        {
+          "w": "Padahal",
+          "s": 13.03,
+          "e": 13.57
+        },
+        {
+          "w": "otak",
+          "s": 13.91,
+          "e": 14.27
+        },
+        {
+          "w": "lu",
+          "s": 14.27,
+          "e": 14.47
+        },
+        {
+          "w": "semalam",
+          "s": 14.47,
+          "e": 15.07
+        },
+        {
+          "w": "sama",
+          "s": 15.27,
+          "e": 15.57
+        },
+        {
+          "w": "sekali",
+          "s": 15.57,
+          "e": 15.87
+        },
+        {
+          "w": "nggak",
+          "s": 15.87,
+          "e": 16.17
+        },
+        {
+          "w": "masuk",
+          "s": 16.17,
+          "e": 16.57
+        },
+        {
+          "w": "fase",
+          "s": 16.57,
+          "e": 16.87
+        },
+        {
+          "w": "tidur",
+          "s": 16.87,
+          "e": 17.17
+        },
+        {
+          "w": "dalam",
+          "s": 17.17,
+          "e": 17.67
+        }
+      ]
+    },
+    {
+      "id": "B03B_SNAP",
+      "wav": "audio/vo_1x/B03B_SNAP.wav",
+      "start": 18.76,
+      "end": 20.35,
+      "dur": 1.59,
+      "pre_gap": 0.7,
+      "text": "Salah total.",
+      "words": [
+        {
+          "w": "Salah",
+          "s": 18.76,
+          "e": 19.21
+        },
+        {
+          "w": "total",
+          "s": 19.21,
+          "e": 19.81
+        }
+      ]
+    },
+    {
+      "id": "B04_SHOCK",
+      "wav": "audio/vo_1x/B04_SHOCK.wav",
+      "start": 20.55,
+      "end": 26.745,
+      "dur": 6.195,
+      "pre_gap": 0.2,
+      "text": "Gara-gara layar hape yang nempel di muka lu jam satu pagi, hormon tidur lu langsung mati ditembak cahaya biru!",
+      "words": [
+        {
+          "w": "Gara-gara",
+          "s": 20.55,
+          "e": 20.99
+        },
+        {
+          "w": "layar",
+          "s": 20.99,
+          "e": 21.29
+        },
+        {
+          "w": "HP",
+          "s": 21.29,
+          "e": 21.59
+        },
+        {
+          "w": "yang",
+          "s": 21.59,
+          "e": 21.79
+        },
+        {
+          "w": "nempel",
+          "s": 21.79,
+          "e": 22.09
+        },
+        {
+          "w": "di",
+          "s": 22.09,
+          "e": 22.19
+        },
+        {
+          "w": "muka",
+          "s": 22.19,
+          "e": 22.49
+        },
+        {
+          "w": "lu",
+          "s": 22.49,
+          "e": 22.69
+        },
+        {
+          "w": "jam",
+          "s": 22.69,
+          "e": 22.89
+        },
+        {
+          "w": "1",
+          "s": 22.89,
+          "e": 23.19
+        },
+        {
+          "w": "pagi,",
+          "s": 23.19,
+          "e": 23.59
+        },
+        {
+          "w": "hormon",
+          "s": 23.99,
+          "e": 24.39
+        },
+        {
+          "w": "tidur",
+          "s": 24.39,
+          "e": 24.69
+        },
+        {
+          "w": "lu",
+          "s": 24.69,
+          "e": 24.89
+        },
+        {
+          "w": "langsung",
+          "s": 24.89,
+          "e": 25.19
+        },
+        {
+          "w": "mati",
+          "s": 25.19,
+          "e": 25.59
+        },
+        {
+          "w": "ditembak",
+          "s": 25.59,
+          "e": 25.99
+        },
+        {
+          "w": "cahaya",
+          "s": 25.99,
+          "e": 26.29
+        },
+        {
+          "w": "biru!",
+          "s": 26.29,
+          "e": 26.745
+        }
+      ]
+    },
+    {
+      "id": "B05_REALIZE",
+      "wav": "audio/vo_1x/B05_REALIZE.wav",
+      "start": 26.925,
+      "end": 32.16,
+      "dur": 5.235,
+      "pre_gap": 0.18,
+      "text": "Bukan kurang kopi. Otak lu cuma nggak pernah dikasih sinyal gelap.",
+      "words": [
+        {
+          "w": "Bukan",
+          "s": 26.925,
+          "e": 27.285
+        },
+        {
+          "w": "kurang",
+          "s": 27.285,
+          "e": 27.645
+        },
+        {
+          "w": "kopi.",
+          "s": 27.645,
+          "e": 28.285
+        },
+        {
+          "w": "Otak",
+          "s": 28.965,
+          "e": 29.365
+        },
+        {
+          "w": "lu",
+          "s": 29.365,
+          "e": 29.685
+        },
+        {
+          "w": "cuma",
+          "s": 29.965,
+          "e": 30.285
+        },
+        {
+          "w": "nggak",
+          "s": 30.285,
+          "e": 30.565
+        },
+        {
+          "w": "pernah",
+          "s": 30.565,
+          "e": 30.925
+        },
+        {
+          "w": "dikasih",
+          "s": 30.925,
+          "e": 31.285
+        },
+        {
+          "w": "sinyal",
+          "s": 31.285,
+          "e": 31.645
+        },
+        {
+          "w": "gelap.",
+          "s": 31.645,
+          "e": 32.16
+        }
+      ]
+    },
+    {
+      "id": "B06A_DEMO",
+      "wav": "audio/vo_1x/B06A_DEMO.wav",
+      "start": 32.4,
+      "end": 49.0,
+      "dur": 16.6,
+      "pre_gap": 0.24,
+      "text": "Nah, kalau kamar lu nggak bisa gelap total, solusinya bukan beli gorden mahal. Pakai aja masker tidur tiga D blackout kayak gini. Bagian matanya cekung jadi nggak neken kelopak mata, terus bantalan hidungnya nutup celah cahaya sampai seratus persen gelap.",
+      "words": [
+        {
+          "w": "Nah,",
+          "s": 32.4,
+          "e": 32.74
+        },
+        {
+          "w": "kalau",
+          "s": 32.74,
+          "e": 32.97
+        },
+        {
+          "w": "kamar",
+          "s": 32.97,
+          "e": 33.24
+        },
+        {
+          "w": "lu",
+          "s": 33.24,
+          "e": 33.41
+        },
+        {
+          "w": "nggak",
+          "s": 33.41,
+          "e": 33.62
+        },
+        {
+          "w": "bisa",
+          "s": 33.62,
+          "e": 33.86
+        },
+        {
+          "w": "gelap",
+          "s": 33.86,
+          "e": 34.17
+        },
+        {
+          "w": "total,",
+          "s": 34.17,
+          "e": 34.75
+        },
+        {
+          "w": "solusinya",
+          "s": 35.25,
+          "e": 35.77
+        },
+        {
+          "w": "bukan",
+          "s": 35.77,
+          "e": 36.15
+        },
+        {
+          "w": "beli",
+          "s": 36.15,
+          "e": 36.37
+        },
+        {
+          "w": "gorden",
+          "s": 36.37,
+          "e": 36.71
+        },
+        {
+          "w": "mahal.",
+          "s": 36.71,
+          "e": 37.22
+        },
+        {
+          "w": "Pakai",
+          "s": 37.77,
+          "e": 38.07
+        },
+        {
+          "w": "aja",
+          "s": 38.07,
+          "e": 38.31
+        },
+        {
+          "w": "masker",
+          "s": 38.31,
+          "e": 38.62
+        },
+        {
+          "w": "tidur",
+          "s": 38.62,
+          "e": 38.95
+        },
+        {
+          "w": "3D",
+          "s": 38.95,
+          "e": 39.43
+        },
+        {
+          "w": "blackout",
+          "s": 39.43,
+          "e": 39.87
+        },
+        {
+          "w": "kayak",
+          "s": 39.87,
+          "e": 40.11
+        },
+        {
+          "w": "gini.",
+          "s": 40.11,
+          "e": 40.47
+        },
+        {
+          "w": "Bagian",
+          "s": 41.27,
+          "e": 41.63
+        },
+        {
+          "w": "matanya",
+          "s": 41.63,
+          "e": 41.97
+        },
+        {
+          "w": "cekung,",
+          "s": 41.97,
+          "e": 42.53
+        },
+        {
+          "w": "jadi",
+          "s": 42.83,
+          "e": 43.11
+        },
+        {
+          "w": "nggak",
+          "s": 43.11,
+          "e": 43.33
+        },
+        {
+          "w": "neken",
+          "s": 43.33,
+          "e": 43.63
+        },
+        {
+          "w": "kelopak",
+          "s": 43.63,
+          "e": 43.97
+        },
+        {
+          "w": "mata.",
+          "s": 43.97,
+          "e": 44.35
+        },
+        {
+          "w": "Terus",
+          "s": 44.93,
+          "e": 45.33
+        },
+        {
+          "w": "bantalan",
+          "s": 45.33,
+          "e": 45.73
+        },
+        {
+          "w": "hidungnya",
+          "s": 45.73,
+          "e": 46.17
+        },
+        {
+          "w": "nutup",
+          "s": 46.17,
+          "e": 46.53
+        },
+        {
+          "w": "celah",
+          "s": 46.53,
+          "e": 46.81
+        },
+        {
+          "w": "cahaya",
+          "s": 46.81,
+          "e": 47.23
+        },
+        {
+          "w": "sampai",
+          "s": 47.23,
+          "e": 47.63
+        },
+        {
+          "w": "100%",
+          "s": 47.63,
+          "e": 48.23
+        },
+        {
+          "w": "gelap.",
+          "s": 48.23,
+          "e": 48.63
+        }
+      ]
+    },
+    {
+      "id": "B06B_MIDCTA",
+      "wav": "audio/vo_1x/B06B_MIDCTA.wav",
+      "start": 49.2,
+      "end": 58.745,
+      "dur": 9.545,
+      "pre_gap": 0.2,
+      "text": "Harganya cuma tiga puluh ribuan, link yang bahannya beneran rapat udah gw taruh di keranjang kuning. Tapi bentar, jangan langsung checkout dulu!",
+      "words": [
+        {
+          "w": "Harganya",
+          "s": 49.2,
+          "e": 49.92
+        },
+        {
+          "w": "cuma",
+          "s": 50.2,
+          "e": 50.54
+        },
+        {
+          "w": "30",
+          "s": 50.54,
+          "e": 51.04
+        },
+        {
+          "w": "ribuan,",
+          "s": 51.04,
+          "e": 51.7
+        },
+        {
+          "w": "link",
+          "s": 52.06,
+          "e": 52.4
+        },
+        {
+          "w": "yang",
+          "s": 52.4,
+          "e": 52.62
+        },
+        {
+          "w": "bahannya",
+          "s": 52.62,
+          "e": 53.04
+        },
+        {
+          "w": "beneran",
+          "s": 53.04,
+          "e": 53.46
+        },
+        {
+          "w": "rapat,",
+          "s": 53.46,
+          "e": 53.9
+        },
+        {
+          "w": "udah",
+          "s": 54.18,
+          "e": 54.42
+        },
+        {
+          "w": "gw",
+          "s": 54.42,
+          "e": 54.62
+        },
+        {
+          "w": "taruh",
+          "s": 54.62,
+          "e": 54.92
+        },
+        {
+          "w": "di",
+          "s": 54.92,
+          "e": 55.06
+        },
+        {
+          "w": "keranjang",
+          "s": 55.06,
+          "e": 55.46
+        },
+        {
+          "w": "kuning.",
+          "s": 55.46,
+          "e": 56.02
+        },
+        {
+          "w": "Tapi",
+          "s": 56.38,
+          "e": 56.62
+        },
+        {
+          "w": "bentar,",
+          "s": 56.62,
+          "e": 57.04
+        },
+        {
+          "w": "jangan",
+          "s": 57.24,
+          "e": 57.56
+        },
+        {
+          "w": "langsung",
+          "s": 57.56,
+          "e": 57.88
+        },
+        {
+          "w": "checkout",
+          "s": 57.88,
+          "e": 58.26
+        },
+        {
+          "w": "dulu!",
+          "s": 58.26,
+          "e": 58.62
+        }
+      ]
+    },
+    {
+      "id": "B07_ANTIZONK",
+      "wav": "audio/vo_1x/B07_ANTIZONK.wav",
+      "start": 58.965,
+      "end": 71.9,
+      "dur": 12.935,
+      "pre_gap": 0.22,
+      "text": "Banyak masker tidur murah yang bentuknya rata kayak kain biasa. Itu malah bikin mata lu pengap dan cahaya tetap bocor dari pinggir hidung. Pastikan yang lu pilih punya rongga tiga D dan tali yang nggak nyangkut di rambut.",
+      "words": [
+        {
+          "w": "Banyak",
+          "s": 58.965,
+          "e": 59.355
+        },
+        {
+          "w": "masker",
+          "s": 59.355,
+          "e": 59.675
+        },
+        {
+          "w": "tidur",
+          "s": 59.675,
+          "e": 59.965
+        },
+        {
+          "w": "murah",
+          "s": 59.965,
+          "e": 60.395
+        },
+        {
+          "w": "yang",
+          "s": 60.395,
+          "e": 60.595
+        },
+        {
+          "w": "bentuknya",
+          "s": 60.595,
+          "e": 60.995
+        },
+        {
+          "w": "rata",
+          "s": 60.995,
+          "e": 61.395
+        },
+        {
+          "w": "kayak",
+          "s": 61.395,
+          "e": 61.655
+        },
+        {
+          "w": "kain",
+          "s": 61.655,
+          "e": 61.915
+        },
+        {
+          "w": "biasa.",
+          "s": 61.915,
+          "e": 62.415
+        },
+        {
+          "w": "Itu",
+          "s": 62.995,
+          "e": 63.295
+        },
+        {
+          "w": "malah",
+          "s": 63.295,
+          "e": 63.535
+        },
+        {
+          "w": "bikin",
+          "s": 63.535,
+          "e": 63.775
+        },
+        {
+          "w": "mata",
+          "s": 63.775,
+          "e": 64.015
+        },
+        {
+          "w": "lu",
+          "s": 64.015,
+          "e": 64.175
+        },
+        {
+          "w": "pengap",
+          "s": 64.175,
+          "e": 64.735
+        },
+        {
+          "w": "dan",
+          "s": 64.935,
+          "e": 65.135
+        },
+        {
+          "w": "cahaya",
+          "s": 65.135,
+          "e": 65.435
+        },
+        {
+          "w": "tetap",
+          "s": 65.435,
+          "e": 65.715
+        },
+        {
+          "w": "bocor",
+          "s": 65.715,
+          "e": 66.075
+        },
+        {
+          "w": "dari",
+          "s": 66.075,
+          "e": 66.275
+        },
+        {
+          "w": "pinggir",
+          "s": 66.275,
+          "e": 66.595
+        },
+        {
+          "w": "hidung.",
+          "s": 66.595,
+          "e": 67.035
+        },
+        {
+          "w": "Pastikan",
+          "s": 67.735,
+          "e": 68.235
+        },
+        {
+          "w": "yang",
+          "s": 68.235,
+          "e": 68.395
+        },
+        {
+          "w": "lu",
+          "s": 68.395,
+          "e": 68.555
+        },
+        {
+          "w": "pilih",
+          "s": 68.555,
+          "e": 68.935
+        },
+        {
+          "w": "punya",
+          "s": 68.935,
+          "e": 69.215
+        },
+        {
+          "w": "rongga",
+          "s": 69.215,
+          "e": 69.535
+        },
+        {
+          "w": "3D",
+          "s": 69.535,
+          "e": 70.015
+        },
+        {
+          "w": "dan",
+          "s": 70.015,
+          "e": 70.215
+        },
+        {
+          "w": "tali",
+          "s": 70.215,
+          "e": 70.495
+        },
+        {
+          "w": "yang",
+          "s": 70.495,
+          "e": 70.655
+        },
+        {
+          "w": "nggak",
+          "s": 70.655,
+          "e": 70.895
+        },
+        {
+          "w": "nyangkut",
+          "s": 70.895,
+          "e": 71.295
+        },
+        {
+          "w": "di",
+          "s": 71.295,
+          "e": 71.415
+        },
+        {
+          "w": "rambut.",
+          "s": 71.415,
+          "e": 71.9
+        }
+      ]
+    },
+    {
+      "id": "B08_CLOSING",
+      "wav": "audio/vo_1x/B08_CLOSING.wav",
+      "start": 72.16,
+      "end": 87.055,
+      "dur": 14.895,
+      "pre_gap": 0.26,
+      "text": "Coba biasain taruh hape di luar kasur dan kasih mata lu gelap total semalem aja. Besok jam dua siang lu bakal sadar sendiri, ternyata selama ini lu nggak butuh kopi sebanyak itu.",
+      "words": [
+        {
+          "w": "Coba",
+          "s": 72.16,
+          "e": 72.49
+        },
+        {
+          "w": "biasain",
+          "s": 72.49,
+          "e": 73.09
+        },
+        {
+          "w": "taruh",
+          "s": 73.39,
+          "e": 73.69
+        },
+        {
+          "w": "HP",
+          "s": 73.69,
+          "e": 74.09
+        },
+        {
+          "w": "di",
+          "s": 74.09,
+          "e": 74.19
+        },
+        {
+          "w": "luar",
+          "s": 74.19,
+          "e": 74.49
+        },
+        {
+          "w": "kasur",
+          "s": 74.49,
+          "e": 75.19
+        },
+        {
+          "w": "dan",
+          "s": 75.59,
+          "e": 75.79
+        },
+        {
+          "w": "kasih",
+          "s": 75.79,
+          "e": 76.09
+        },
+        {
+          "w": "mata",
+          "s": 76.09,
+          "e": 76.39
+        },
+        {
+          "w": "lu",
+          "s": 76.39,
+          "e": 76.59
+        },
+        {
+          "w": "gelap",
+          "s": 76.59,
+          "e": 76.89
+        },
+        {
+          "w": "total",
+          "s": 76.89,
+          "e": 77.29
+        },
+        {
+          "w": "semalam",
+          "s": 77.29,
+          "e": 78.29
+        },
+        {
+          "w": "aja.",
+          "s": 78.29,
+          "e": 78.69
+        },
+        {
+          "w": "Besok",
+          "s": 79.69,
+          "e": 80.09
+        },
+        {
+          "w": "jam",
+          "s": 80.09,
+          "e": 80.29
+        },
+        {
+          "w": "2",
+          "s": 80.29,
+          "e": 80.59
+        },
+        {
+          "w": "siang",
+          "s": 80.59,
+          "e": 80.99
+        },
+        {
+          "w": "lu",
+          "s": 81.29,
+          "e": 81.49
+        },
+        {
+          "w": "bakal",
+          "s": 81.49,
+          "e": 81.69
+        },
+        {
+          "w": "sadar",
+          "s": 81.69,
+          "e": 81.99
+        },
+        {
+          "w": "sendiri.",
+          "s": 81.99,
+          "e": 82.39
+        },
+        {
+          "w": "Ternyata",
+          "s": 83.19,
+          "e": 83.69
+        },
+        {
+          "w": "selama",
+          "s": 83.69,
+          "e": 83.99
+        },
+        {
+          "w": "ini",
+          "s": 83.99,
+          "e": 84.59
+        },
+        {
+          "w": "lu",
+          "s": 84.59,
+          "e": 84.79
+        },
+        {
+          "w": "nggak",
+          "s": 84.79,
+          "e": 84.99
+        },
+        {
+          "w": "butuh",
+          "s": 84.99,
+          "e": 85.29
+        },
+        {
+          "w": "kopi",
+          "s": 85.29,
+          "e": 85.79
+        },
+        {
+          "w": "sebanyak",
+          "s": 85.79,
+          "e": 86.19
+        },
+        {
+          "w": "itu.",
+          "s": 86.19,
+          "e": 86.59
+        }
+      ]
+    }
+  ]
+}

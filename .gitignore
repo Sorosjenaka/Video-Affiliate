@@ -1,0 +1,28 @@
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / Build Artifacts
+node_modules/
+
+# Temporary Render Intermediates & Local Episode Workdirs
+episodes/
+_tmp_*
+*_raw.wav
+*_chunk*.mp4
+*_concat.txt
+.flow-qc/
+*.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db

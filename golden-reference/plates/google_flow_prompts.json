@@ -1,0 +1,42 @@
+{
+  "style_name": "S-POV2 Hyper-Contrast POV Stickman Cinema (65% Google Flow 2K + 35% Motion Graphics)",
+  "google_flow_project_url": "https://flow.google.com/  (Login akun Google Flow & buat project baru per episode)",
+  "download_policy": "STRICTLY 2K Resolusi ditingkatkan (1536x2752 for 9:16 | 2752x1536 for 16:9) — NEVER 1K",
+  "winning_prompts": [
+    {
+      "id": "P1_HOOK_FP_POV",
+      "ratio": "9:16",
+      "file": "golden-reference/plates/P1_HOOK_FP_POV.jpg",
+      "dims": "1536x2752",
+      "prompt": "Vertical 9:16 first-person POV graphic-novel 2D explainer illustration looking slightly downward across a dim modern office desk in afternoon exhaustion. In the lower foreground, EXACTLY TWO thin solid black ink stick-figure arms wearing crisp pure chalk-white 4-finger cartoon gloves (#F8F6F0, ZERO skin tone, NO sleeves) rest heavily on the left and right edges of the desk. On the wooden desk sits a half-empty clear iced coffee cup with melted ice and an open glowing laptop casting harsh cool blue light across the desk. On the shadowy office wall in the upper-middle background hangs a minimalist round analog wall clock with simple tick marks only (NO numbers, NO digits) whose hands point clearly to 2 o'clock. Warm hazy afternoon sunbeams leak through Venetian blinds against deep moody slate shadows. S-POV2 Hyper-Contrast 2D Graphic-Novel Explainer Illustration, bold crisp black ink outlines, dramatic lighting. STRICTLY ZERO text, ZERO letters, ZERO numbers, ZERO logos, ZERO watermarks, ZERO peach human skin anywhere."
+    },
+    {
+      "id": "P2_SWAGGER_COFFEE",
+      "ratio": "9:16",
+      "file": "golden-reference/plates/P2_SWAGGER_COFFEE.jpg",
+      "dims": "1536x2752",
+      "prompt": "Vertical 9:16 medium shot of an expressive 2D stickman protagonist standing overconfidently and smugly in a bright sunlit modern office. STRICT CHARACTER ANATOMY: Pure chalk-white matte round head (#F8F6F0), ZERO human/peach/beige skin tone anywhere, ZERO nose, ZERO ears. Bold crisp black ink cocky raised eyebrow, huge smug overconfident grin, narrowed sly eyes. Sleeveless royal cobalt-blue hoodie vest (#2563EB) over a solid black ink stick torso (ZERO fabric sleeves). EXACTLY TWO thin solid black ink stick arms emerging directly from the sleeveless armholes, ending in crisp pure chalk-white 4-finger cartoon gloves (#F8F6F0). Right white-gloved stick hand proudly holds up a tall dripping iced coffee cup with straw like a gleaming trophy (plain cup, ZERO logo, ZERO text); left white-gloved stick hand rests smugly on his hip. Clean bright modern office desk and large sunny window with crisp golden daylight highlights and strong dark graphic shadows, centered cleanly in the upper-middle 65% of the vertical frame so the bottom 25% stays uncluttered. S-POV2 Hyper-Contrast 2D Graphic-Novel Explainer Illustration, thick clean black ink outlines. ZERO text, ZERO letters, ZERO numbers, ZERO watermarks, ZERO extra limbs."
+    },
+    {
+      "id": "P3_MIDNIGHT_TRAP_SHOCK",
+      "ratio": "9:16",
+      "file": "golden-reference/plates/P3_MIDNIGHT_TRAP_SHOCK.jpg",
+      "dims": "1536x2752",
+      "prompt": "Vertical 9:16 dramatic 3/4 low bedside angle looking across the dark pillow of a pitch-black bedroom (#0B0E17) at our S-POV2 stickman lying wide awake on his back on a bed. STRICT CHARACTER ANATOMY: Pure chalk-white matte round head (#F8F6F0), ZERO human skin tone anywhere, ZERO nose, ZERO ears. Wide bloodshot stunned exhausted eyes with dark rings, tense open grimacing mouth in sudden dread. Sleeveless royal cobalt-blue hoodie vest (#2563EB) over solid black ink stick torso (ZERO fabric sleeves). EXACTLY TWO thin continuous solid black stick arms emerging cleanly from the sleeveless armholes and bending at the elbows upward, ending in chalk-white 4-finger cartoon gloves (#F8F6F0) holding a glowing smartphone tilted DOWNWARD directly toward his eyes above his chest so we see the back/side edge of the phone and blinding electric-cyan light (#38BDF8) blasts directly onto his chalk-white face, stunned eyes, and cobalt vest (pure blank glow ONLY, ZERO text/letters on phone). Sharp crimson-red warning rim light along the dark pillow edge, deep obsidian shadows. S-POV2 bold crisp black ink 2D graphic-novel explainer illustration. STRICTLY ZERO text, ZERO letters, ZERO numbers, ZERO watermarks, ZERO extra limbs or detached hands."
+    },
+    {
+      "id": "P4_MORNING_VICTORY_BRIDGE",
+      "ratio": "9:16",
+      "file": "golden-reference/plates/P4_MORNING_VICTORY_BRIDGE.jpg",
+      "dims": "1536x2752",
+      "prompt": "Vertical 9:16 crisp uplifting golden-morning shot of our expressive 2D stickman protagonist sitting refreshed and energetic on the edge of a neat minimalist bed bathed in warm golden sunrise rays streaming through a bright window. STRICT CHARACTER ANATOMY: Pure chalk-white matte round head (#F8F6F0), ZERO human skin tone anywhere, ZERO nose, ZERO ears. Bright happy wide-awake eyes, energetic confident smile, relaxed brows. Sleeveless royal cobalt-blue hoodie vest (#2563EB) over a solid black ink stick torso (ZERO fabric sleeves). EXACTLY TWO thin solid black ink stick arms with crisp pure chalk-white 4-finger cartoon gloves (#F8F6F0), both arms stretching happily upward in a fresh morning victory stretch. Hero foreground props on a clean wooden nightstand right beside the bed (clearly visible in mid-frame): a sleek matte-black contoured 3D blackout sleep eye-mask AND a minimalist round analog alarm clock (clean tick marks only, ZERO numbers, ZERO smartphone anywhere in the bedroom!). Rich warm amber-gold sunlight vs crisp deep graphic shadows. S-POV2 Hyper-Contrast 2D Graphic-Novel Explainer Illustration, thick clean black ink outlines. ZERO text, ZERO letters, ZERO numbers, ZERO watermarks, ZERO extra limbs."
+    },
+    {
+      "id": "T1_THUMB_RAW_16x9",
+      "ratio": "16:9",
+      "file": "golden-reference/plates/T1_THUMB_RAW_16x9.jpg",
+      "dims": "2752x1536",
+      "prompt": "Widescreen 16:9 YouTube thumbnail illustration with STRICTLY ZERO TEXT anywhere. COMPOSITION: Left 46% of the frame is completely empty deep obsidian-navy negative space (#090C14) with subtle moody vignette (zero body parts or elbows crossing into the left 46%). Right 54% features a bold waist-up medium close-up of our S-POV2 stickman protagonist positioned completely inside the right half of the frame. STRICT CHARACTER ANATOMY: Pure chalk-white matte round head (#F8F6F0), ZERO peach or human skin tone anywhere, ZERO nose, ZERO ears. Massive wide-open stunned exhausted eyes with dark tired rings underneath, tense shocked eyebrows, shocked open mouth. Sleeveless royal cobalt-blue hoodie vest (#2563EB) over a solid black ink stick torso (ZERO fabric sleeves). EXACTLY TWO continuous solid black ink stick arms emerging cleanly from both sleeveless armholes with BOTH bent elbows 100% visible inside the frame, connecting seamlessly into TWO crisp pure chalk-white 4-finger cartoon gloves (#F8F6F0) gripping the left and right sides of a single glowing electric-cyan smartphone held upright in front of his chest (blank electric-cyan screen glow ONLY, ZERO text, ZERO extra arms, ZERO detached gloves). Intense split contrast lighting: blinding electric-cyan light (#38BDF8) blasts upward from the phone onto his chalk-white face and stunned eyes, razor-sharp crimson-red rim light (#E63946) outlines his right silhouette, and a clean glowing red geometric low-battery icon floats behind his upper-right shoulder (NO numbers, NO letters). S-POV2 Hyper-Contrast 2D Graphic-Novel Explainer Illustration, thick crisp black ink outlines. ZERO text, ZERO letters, ZERO numbers, ZERO watermarks."
+    }
+  ]
+}
