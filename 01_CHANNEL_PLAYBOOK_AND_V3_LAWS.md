@@ -67,3 +67,28 @@ Panduan strategi dan arsitektur konten untuk mesin cashflow **TikTok Affiliate +
    - Judul singkat `35-55` karakter, lugas, langsung ke masalah/manfaat.
    - Deskripsi 2-3 baris alami.
    - Pakai `5-6` hashtag jangkauan luas (*broad-reach*), hindari spam 20 hashtag mikro.
+
+---
+
+## 6. Integrasi 11 Laws of Marketing ke 10-Beat V3 (Nol Bentrok dengan Mario Joos)
+
+Seluruh 11 Hukum Marketing dipakai sebagai kerangka persuasi di belakang layar, dengan **2 aturan anti-bentrok** agar tetap selaras dengan retensi Mario Joos dan positioning Anti-Zonk:
+
+### A. 2 Aturan Anti-Bentrok Wajib
+1. **`Law of Repetition (#8)` vs `Mario Joos Anti-Repetition`**:
+   - **DI DALAM 1 video**: Ikuti Mario Joos (**0% pengulangan makna**, tiap blok `5-10 detik` wajib info/emosi baru).
+   - **ANTAR-VIDEO (Video #1 s.d. #50)**: Ikuti *Law of Repetition* (**ulang terus 1 identitas, 1 gaya `S-POV2` stickman, 1 sudut pandang Anti-Zonk, dan 1 slogan konsisten**) supaya penonton langsung mengasosiasikan akun ini sebagai tempat cek sebelum belanja (`#9 Law of Association`).
+2. **`Law of Urgency (#5)` vs Positioning Jujur**:
+   - **HARAM memakai urgensi gimmick palsu** (*"Buruan klik, 5 menit lagi harga naik!"*).
+   - Pakai **Urgensi Alami (*Cost of Waiting*)**: tunjukkan kerugian harian yang terus terjadi kalau masalahnya ditunda (uang jajan/kopi kebuang, barang zonk cepat rusak, badan/aktivitas terganggu).
+
+### B. Peta 11 Hukum Marketing ke 10 Beat V3
+| Beat V3 | Hukum Marketing Aktif | Tugas Spesifik di Naskah |
+| :--- | :--- | :--- |
+| **`B01_HOOK` (`0-6s`)** | `#1 Attention` + `#2 Relevance` | Pukul rasa sakit/kebiasaan harian yang benar-benar dialami penonton sekarang. |
+| **`B02 - B05` (`6-32s`)** | `#3 Emotion` + `#11 Loss Aversion` | Bangun emosi kesal/rugi dan tunjukkan konkret apa yang hilang tiap hari sebelum produk muncul. |
+| **`B06A_DEMO` (`32-49s`)** | `#3 Logic` + `#10 Perceived Value` | Benarkan emosi tadi pakai logika fitur fisik nyata + fokus ke **hasil yang didapat**, bukan baca brosur. |
+| **`B06B_MIDCTA` (`49-58s`)** | `#4 Friction` + `#11 Loss Aversion` | Buat pembelian 1 klik (keranjang kuning) -> langsung rem pakai rasa takut salah beli (*"Tapi bentar, jangan langsung checkout dulu!"*). |
+| **`B07_ANTIZONK` (`58-72s`)** | `#7 Contrast` + `#11 Loss Aversion` | Bandingkan foto asli barang murah zonk vs barang benar + kerugian nyata jika salah pilih. |
+| **`B08_CLOSING` (`72-88s`)** | `#6 Identity` + `#10 Perceived Value` | Gambarkan **jadi sosok/tipe orang seperti apa** penonton besok setelah masalah beres (full-circle ke `0:01`, 0% ngemis klik). |
+| **Level Akun (Semua Video)** | `#8 Repetition` + `#9 Association` | Konsisten pakai `S-POV2` stickman + pola edukasi Anti-Zonk agar akun menjadi rujukan utama sebelum checkout. |

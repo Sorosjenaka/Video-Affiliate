@@ -41,8 +41,9 @@ https://github.com/Sorosjenaka/Video-Affiliate
    - 10 beat naskah persis (`B01_HOOK` -> `B02_SWAGGER` -> `B03A_BUILD` -> `B03B_SNAP` dengan `pre_gap: 0.70` -> `B04_SHOCK` -> `B05_REALIZE` -> `B06A_DEMO` -> `B06B_MIDCTA` -> `B07_ANTIZONK` -> `B08_CLOSING`).
    - Total `165-210` kata (~`72-92 detik`, **WAJIB `60s <= dur <= 99s`**).
    - **HARAM ucapkan kata `"POV"`** di beat mana pun.
-   - `B06B_MIDCTA` wajib taruh *"keranjang kuning"* di TENGAH lalu langsung rem dengan *"Tapi bentar, jangan langsung checkout dulu!"*.
-   - `B08_CLOSING` wajib full-circle nyambung balik ke `B01_HOOK` (**0% ngemis klik di akhir!**).
+   - `B06B_MIDCTA` wajib taruh *"keranjang kuning"* di TENGAH lalu langsung rem dengan *"Tapi bentar, jangan langsung checkout dulu!"* (`Law of Friction` + `Loss Aversion`, nol urgensi gimmick palsu!).
+   - `B07_ANTIZONK` wajib pakai `Law of Contrast` + `Loss Aversion` konkret (sebut jelas rugi apa yang dialami pembeli jika asal pilih versi murah).
+   - `B08_CLOSING` wajib full-circle nyambung balik ke `B01_HOOK` dengan sentuhan `Law of Identity` & `Perceived Value` (gambarkan jadi sosok/kondisi seperti apa mereka besok, **0% ngemis klik di akhir!**).
    - Edit seluruh label HUD, grafik lab, pointer produk, kartu Anti-Zonk, dan kata highlight `karaoke` agar 100% cocok dengan produknya.
 
 #### TAHAP 2 - GENERATE 4 PLATE `S-POV2` STICKMAN `2K` DI GOOGLE FLOW (WAJIB 4 POSE BEDA!)
