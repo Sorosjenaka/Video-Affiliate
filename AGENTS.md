@@ -21,7 +21,7 @@ Pelanggaran terhadap salah satu aturan di bawah ini = **AUTO REJECT**. Dilarang 
 4. **DILARANG KERAS memakai foto produk mentah kotak penuh / ikon SVG generik!**
    - WAJIB cari **2-3 foto produk nyata** via Google Search (hero produk + pembanding versi murah/zonk + detail fitur) lalu potong background-nya jadi **PNG transparan 0% white halo** (`01_fetch_and_cutout_product_template.py` atau `rembg birefnet-general-lite`).
 5. **DILARANG KERAS merender video tanpa musik `Tone.js` 48kHz Stereo & `earshot` Film Kit!**
-   - HARAM merender suara kering tanpa BGM/SFX. WAJIB 3 stem `Tone.js` (`groove_lofi`, `neuro_tension`, `sunrise_warm`, HARAM `Tone.Freeverb`), `earshot --set film` + foley nyata, dan **`0.70s` True Dead Silence Drop**.
+   - HARAM merender suara kering tanpa BGM/SFX. WAJIB 3 mood x sub-stem dinamis `Tone.js` (evolusi stem Mario Joos: tambah/cabut rhythm, drive, dan lift antar beat, HARAM `Tone.Freeverb`), `earshot --set film` + foley nyata, dan **`0.70s` True Dead Silence Drop**.
 6. **DILARANG KERAS memasang kotak subtitle abu-abu statis yang tidak sinkron suara!**
    - Subtitle WAJIB karaoke ALL-CAPS `Anton.ttf` sinkron per kata ke `audio/word_sync_v3.json` (otomatis dibuat oleh `05_render_short_v3_gsap_template.py`).
 7. **DILARANG KERAS melapor selesai sebelum lolos `07_qa_hardgate_audit.py --episode-dir ...` (`EXIT CODE 0`) + inspeksi mata langsung!**

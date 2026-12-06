@@ -1,8 +1,17 @@
 """03_render_tone_bgm_and_earshot_sfx.py
-Render REAL studio-grade Tone.js 48kHz stereo BGM stems via Playwright headless Chromium
-(STRICTLY ZERO Tone.Freeverb! Uses Tone.FMSynth Rhodes, Tone.MonoSynth sub, Tone.MembraneSynth kicks,
-Tone.PolySynth pads, and chained Tone.FeedbackDelay!)
-PLUS generate full `earshot --set film` (17 cinema SFX) + custom diegetic foley kit!
+Mario Joos Gate-5 Dynamic Stem Evolution + earshot Film Kit & Causal Foley Builder.
+
+Renders REAL studio-grade Tone.js 48kHz stereo BGM stems via Playwright headless Chromium
+(STRICTLY ZERO Tone.Freeverb! Uses chained Tone.FeedbackDelay!):
+  - Full mixes (for compatibility & preview): groove_lofi.wav, neuro_tension.wav, sunrise_warm.wav
+  - Isolated sub-stems for Moment-to-Moment Stem Addition/Removal inside 04_mix_master_audio_template.py:
+      * groove_lofi_base.wav     (FM Rhodes + soft pluck)
+      * groove_lofi_rhythm.wav   (Triangle bass + kick + rim + crisp hat)
+      * neuro_tension_base.wav   (Sub drone + glass harmonics)
+      * neuro_tension_drive.wav  (16th arp pulse + heartbeat kick + clock tick)
+      * sunrise_warm_base.wav    (Major9 Rhodes + warm sine pad)
+      * sunrise_warm_lift.wav    (Warm bass + bell melody + soft resolving kick)
+PLUS generates full `earshot --set film` (17 cinema SFX) + custom diegetic foley kit!
 
 Usage:
   python pipeline-templates/03_render_tone_bgm_and_earshot_sfx.py --episode-dir episodes/EP01_produk
@@ -19,6 +28,15 @@ import numpy as np
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TONE_JS = REPO_ROOT / "vendor" / "js" / "Tone.js"
 SR = 48000
+
+STEM_JOBS = [
+    ("groove_lofi",   "base"),
+    ("groove_lofi",   "rhythm"),
+    ("neuro_tension", "base"),
+    ("neuro_tension", "drive"),
+    ("sunrise_warm",  "base"),
+    ("sunrise_warm",  "lift"),
+]
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><script src="TONE_JS_URI"></script></head>
@@ -52,7 +70,7 @@ function encodeWavStereo(buffer) {
   return btoa(bin);
 }
 
-async function renderStem(name) {
+async function renderStemLayer(name, part) {
   let bpm = 94, bars = 4;
   if (name === 'groove_lofi')    { bpm = 94;  bars = 4; }
   if (name === 'neuro_tension')  { bpm = 104; bars = 4; }
@@ -71,38 +89,6 @@ async function renderStem(name) {
     const dly2 = new Tone.FeedbackDelay({ delayTime: beat * 0.75, feedback: 0.25, wet: 0.22 }).connect(dly1);
 
     if (name === 'groove_lofi') {
-      const rhodes = new Tone.PolySynth(Tone.FMSynth, {
-        harmonicity: 2, modulationIndex: 1.2,
-        envelope: { attack: 0.02, decay: 0.85, sustain: 0.28, release: 1.1 },
-        volume: -12
-      }).connect(dly2);
-      const bass = new Tone.MonoSynth({
-        oscillator: { type: 'triangle' },
-        filter: { Q: 1.2, type: 'lowpass', frequency: 280 },
-        envelope: { attack: 0.015, decay: 0.35, sustain: 0.35, release: 0.3 },
-        volume: -9
-      }).connect(lpMaster);
-      const kick = new Tone.MembraneSynth({
-        pitchDecay: 0.05, octaves: 4,
-        envelope: { attack: 0.002, decay: 0.22, sustain: 0.01, release: 0.15 },
-        volume: -10
-      }).connect(lim);
-      const rim = new Tone.MembraneSynth({
-        pitchDecay: 0.008, octaves: 1.8,
-        envelope: { attack: 0.001, decay: 0.035, sustain: 0, release: 0.03 },
-        volume: -17
-      }).connect(dly1);
-      const hat = new Tone.NoiseSynth({
-        noise: { type: 'white' },
-        envelope: { attack: 0.001, decay: 0.035, sustain: 0, release: 0.01 },
-        volume: -24
-      }).connect(new Tone.Filter(6500, 'highpass')).connect(lim);
-      const pluck = new Tone.PolySynth(Tone.Synth, {
-        oscillator: { type: 'sine' },
-        envelope: { attack: 0.008, decay: 0.45, sustain: 0.04, release: 0.5 },
-        volume: -16
-      }).connect(dly2);
-
       const chords = [
         [0,  ['D3','F3','A3','C4'],  'D2'],
         [4,  ['Bb2','D3','F3','A3'], 'Bb1'],
@@ -110,97 +96,92 @@ async function renderStem(name) {
         [12, ['A2','C3','E3','G3'],  'A1'],
       ];
       const plucks = [[1.5,'A4'], [3.0,'F4'], [5.5,'A4'], [7.5,'G4'], [9.5,'F4'], [11.0,'D4'], [13.5,'E4'], [15.0,'C4']];
-
-      for (let cyc = 0; cyc < 2; cyc++) {
-        const t0 = cyc * cycleDur;
-        chords.forEach(([b, ch, bn]) => {
-          rhodes.triggerAttackRelease(ch, '2n.', t0 + b * beat);
-          bass.triggerAttackRelease(bn, '2n', t0 + b * beat);
-          bass.triggerAttackRelease(bn, '8n', t0 + (b + 2.5) * beat);
-        });
-        plucks.forEach(([b, n]) => pluck.triggerAttackRelease(n, '8n', t0 + b * beat));
-        for (let b = 0; b < 16; b++) {
-          if (b % 4 === 0 || b % 4 === 2.5) kick.triggerAttackRelease('D1', '8n', t0 + b * beat);
-          if (b % 4 === 2) kick.triggerAttackRelease('D1', '8n', t0 + (b + 0.5) * beat);
-          if (b % 2 === 1) rim.triggerAttackRelease('A4', '32n', t0 + b * beat);
-          hat.triggerAttackRelease('32n', t0 + b * beat);
-          hat.triggerAttackRelease('32n', t0 + (b + 0.5) * beat);
+      if (part === 'base') {
+        const rhodes = new Tone.PolySynth(Tone.FMSynth, {
+          harmonicity: 2, modulationIndex: 1.2,
+          envelope: { attack: 0.02, decay: 0.85, sustain: 0.28, release: 1.1 }, volume: -11
+        }).connect(dly2);
+        const pluck = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.008, decay: 0.45, sustain: 0.04, release: 0.5 }, volume: -15
+        }).connect(dly2);
+        for (let cyc = 0; cyc < 2; cyc++) {
+          const t0 = cyc * cycleDur;
+          chords.forEach(([b, ch]) => rhodes.triggerAttackRelease(ch, '2n.', t0 + b * beat));
+          plucks.forEach(([b, n]) => pluck.triggerAttackRelease(n, '8n', t0 + b * beat));
+        }
+      } else {
+        const bass = new Tone.MonoSynth({
+          oscillator: { type: 'triangle' }, filter: { Q: 1.2, type: 'lowpass', frequency: 280 },
+          envelope: { attack: 0.015, decay: 0.35, sustain: 0.35, release: 0.3 }, volume: -9
+        }).connect(lpMaster);
+        const kick = new Tone.MembraneSynth({
+          pitchDecay: 0.05, octaves: 4, envelope: { attack: 0.002, decay: 0.22, sustain: 0.01, release: 0.15 }, volume: -10
+        }).connect(lim);
+        const rim = new Tone.MembraneSynth({
+          pitchDecay: 0.008, octaves: 1.8, envelope: { attack: 0.001, decay: 0.035, sustain: 0, release: 0.03 }, volume: -17
+        }).connect(dly1);
+        const hat = new Tone.NoiseSynth({
+          noise: { type: 'white' }, envelope: { attack: 0.001, decay: 0.035, sustain: 0, release: 0.01 }, volume: -24
+        }).connect(new Tone.Filter(6500, 'highpass')).connect(lim);
+        for (let cyc = 0; cyc < 2; cyc++) {
+          const t0 = cyc * cycleDur;
+          chords.forEach(([b, , bn]) => {
+            bass.triggerAttackRelease(bn, '2n', t0 + b * beat);
+            bass.triggerAttackRelease(bn, '8n', t0 + (b + 2.5) * beat);
+          });
+          for (let b = 0; b < 16; b++) {
+            if (b % 4 === 0 || b % 4 === 2.5) kick.triggerAttackRelease('D1', '8n', t0 + b * beat);
+            if (b % 4 === 2) kick.triggerAttackRelease('D1', '8n', t0 + (b + 0.5) * beat);
+            if (b % 2 === 1) rim.triggerAttackRelease('A4', '32n', t0 + b * beat);
+            hat.triggerAttackRelease('32n', t0 + b * beat);
+            hat.triggerAttackRelease('32n', t0 + (b + 0.5) * beat);
+          }
         }
       }
     } else if (name === 'neuro_tension') {
-      const subDrone = new Tone.MonoSynth({
-        oscillator: { type: 'sawtooth' },
-        filter: { Q: 2.2, type: 'lowpass', frequency: 240 },
-        envelope: { attack: 0.12, decay: 0.4, sustain: 0.65, release: 0.5 },
-        volume: -11
-      }).connect(lpMaster);
-      const arpPulse = new Tone.MonoSynth({
-        oscillator: { type: 'triangle' },
-        filter: { Q: 1.5, type: 'lowpass', frequency: 520 },
-        envelope: { attack: 0.005, decay: 0.14, sustain: 0.04, release: 0.10 },
-        volume: -10
-      }).connect(dly2);
-      const glass = new Tone.PolySynth(Tone.FMSynth, {
-        harmonicity: 3, modulationIndex: 1.8,
-        envelope: { attack: 0.01, decay: 0.65, sustain: 0.04, release: 0.8 },
-        volume: -17
-      }).connect(dly2);
-      const heartKick = new Tone.MembraneSynth({
-        pitchDecay: 0.07, octaves: 3.5,
-        envelope: { attack: 0.003, decay: 0.25, sustain: 0, release: 0.18 },
-        volume: -9
-      }).connect(lim);
-      const tick = new Tone.NoiseSynth({
-        noise: { type: 'pink' },
-        envelope: { attack: 0.001, decay: 0.02, sustain: 0, release: 0.01 },
-        volume: -20
-      }).connect(new Tone.Filter(3800, 'bandpass')).connect(dly1);
-
       const arp = ['C2','G2','Eb2','C2', 'C2','G2','F2','Eb2', 'Ab1','Eb2','C2','Ab1', 'G1','D2','B1','G1'];
       const drones = [[0,'C1'], [8,'Ab0'], [12,'G0']];
       const pings = [[2,'G4'], [6,'Eb4'], [10,'C5'], [14,'B4']];
-
-      for (let cyc = 0; cyc < 2; cyc++) {
-        const t0 = cyc * cycleDur;
-        drones.forEach(([b, n]) => subDrone.triggerAttackRelease(n, '2m', t0 + b * beat));
-        arp.forEach((n, i) => {
-          arpPulse.triggerAttackRelease(n, '16n', t0 + i * beat);
-          arpPulse.triggerAttackRelease(n, '16n', t0 + (i + 0.5) * beat);
-          tick.triggerAttackRelease('32n', t0 + (i + 0.25) * beat);
-        });
-        pings.forEach(([b, n]) => glass.triggerAttackRelease(n, '4n', t0 + b * beat));
-        for (let b = 0; b < 16; b += 2) {
-          heartKick.triggerAttackRelease('C1', '8n', t0 + b * beat);
-          heartKick.triggerAttackRelease('C1', '16n', t0 + (b + 0.35) * beat);
+      if (part === 'base') {
+        const subDrone = new Tone.MonoSynth({
+          oscillator: { type: 'sawtooth' }, filter: { Q: 2.2, type: 'lowpass', frequency: 240 },
+          envelope: { attack: 0.12, decay: 0.4, sustain: 0.65, release: 0.5 }, volume: -10
+        }).connect(lpMaster);
+        const glass = new Tone.PolySynth(Tone.FMSynth, {
+          harmonicity: 3, modulationIndex: 1.8,
+          envelope: { attack: 0.01, decay: 0.65, sustain: 0.04, release: 0.8 }, volume: -16
+        }).connect(dly2);
+        for (let cyc = 0; cyc < 2; cyc++) {
+          const t0 = cyc * cycleDur;
+          drones.forEach(([b, n]) => subDrone.triggerAttackRelease(n, '2m', t0 + b * beat));
+          pings.forEach(([b, n]) => glass.triggerAttackRelease(n, '4n', t0 + b * beat));
+        }
+      } else {
+        const arpPulse = new Tone.MonoSynth({
+          oscillator: { type: 'triangle' }, filter: { Q: 1.5, type: 'lowpass', frequency: 520 },
+          envelope: { attack: 0.005, decay: 0.14, sustain: 0.04, release: 0.10 }, volume: -10
+        }).connect(dly2);
+        const heartKick = new Tone.MembraneSynth({
+          pitchDecay: 0.07, octaves: 3.5, envelope: { attack: 0.003, decay: 0.25, sustain: 0, release: 0.18 }, volume: -9
+        }).connect(lim);
+        const tick = new Tone.NoiseSynth({
+          noise: { type: 'pink' }, envelope: { attack: 0.001, decay: 0.02, sustain: 0, release: 0.01 }, volume: -20
+        }).connect(new Tone.Filter(3800, 'bandpass')).connect(dly1);
+        for (let cyc = 0; cyc < 2; cyc++) {
+          const t0 = cyc * cycleDur;
+          arp.forEach((n, i) => {
+            arpPulse.triggerAttackRelease(n, '16n', t0 + i * beat);
+            arpPulse.triggerAttackRelease(n, '16n', t0 + (i + 0.5) * beat);
+            tick.triggerAttackRelease('32n', t0 + (i + 0.25) * beat);
+          });
+          for (let b = 0; b < 16; b += 2) {
+            heartKick.triggerAttackRelease('C1', '8n', t0 + b * beat);
+            heartKick.triggerAttackRelease('C1', '16n', t0 + (b + 0.35) * beat);
+          }
         }
       }
     } else if (name === 'sunrise_warm') {
-      const rhodes = new Tone.PolySynth(Tone.FMSynth, {
-        harmonicity: 1.5, modulationIndex: 0.85,
-        envelope: { attack: 0.03, decay: 1.1, sustain: 0.45, release: 1.4 },
-        volume: -11
-      }).connect(dly2);
-      const pad = new Tone.PolySynth(Tone.Synth, {
-        oscillator: { type: 'sine' },
-        envelope: { attack: 0.45, decay: 0.6, sustain: 0.55, release: 1.2 },
-        volume: -16
-      }).connect(dly1);
-      const bass = new Tone.MonoSynth({
-        oscillator: { type: 'sine' },
-        envelope: { attack: 0.03, decay: 0.4, sustain: 0.4, release: 0.4 },
-        volume: -10
-      }).connect(lpMaster);
-      const bells = new Tone.PolySynth(Tone.Synth, {
-        oscillator: { type: 'triangle' },
-        envelope: { attack: 0.01, decay: 0.6, sustain: 0.05, release: 0.8 },
-        volume: -15
-      }).connect(dly2);
-      const softKick = new Tone.MembraneSynth({
-        pitchDecay: 0.04, octaves: 3,
-        envelope: { attack: 0.004, decay: 0.2, sustain: 0, release: 0.14 },
-        volume: -13
-      }).connect(lim);
-
       const chords = [
         [0,  ['A3','C#4','E4','G#4'], 'A1'],
         [4,  ['F#3','A3','C#4','E4'], 'F#1'],
@@ -208,17 +189,36 @@ async function renderStem(name) {
         [12, ['E3','G#3','B3','D4'],  'E1'],
       ];
       const melody = [[0,'E5'], [1.5,'C#5'], [3,'B4'], [4,'A4'], [6,'C#5'], [8,'F#5'], [10,'E5'], [12,'B4'], [14,'C#5']];
-
-      for (let cyc = 0; cyc < 2; cyc++) {
-        const t0 = cyc * cycleDur;
-        chords.forEach(([b, ch, bn]) => {
-          rhodes.triggerAttackRelease(ch, '1m', t0 + b * beat);
-          pad.triggerAttackRelease(ch, '1m', t0 + b * beat);
-          bass.triggerAttackRelease(bn, '1m', t0 + b * beat);
-        });
-        melody.forEach(([b, n]) => bells.triggerAttackRelease(n, '4n', t0 + b * beat));
-        for (let b = 0; b < 16; b += 2) {
-          softKick.triggerAttackRelease('A1', '8n', t0 + b * beat);
+      if (part === 'base') {
+        const rhodes = new Tone.PolySynth(Tone.FMSynth, {
+          harmonicity: 1.5, modulationIndex: 0.85,
+          envelope: { attack: 0.03, decay: 1.1, sustain: 0.45, release: 1.4 }, volume: -11
+        }).connect(dly2);
+        const pad = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'sine' }, envelope: { attack: 0.45, decay: 0.6, sustain: 0.55, release: 1.2 }, volume: -15
+        }).connect(dly1);
+        for (let cyc = 0; cyc < 2; cyc++) {
+          const t0 = cyc * cycleDur;
+          chords.forEach(([b, ch]) => {
+            rhodes.triggerAttackRelease(ch, '1m', t0 + b * beat);
+            pad.triggerAttackRelease(ch, '1m', t0 + b * beat);
+          });
+        }
+      } else {
+        const bass = new Tone.MonoSynth({
+          oscillator: { type: 'sine' }, envelope: { attack: 0.03, decay: 0.4, sustain: 0.4, release: 0.4 }, volume: -10
+        }).connect(lpMaster);
+        const bells = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' }, envelope: { attack: 0.01, decay: 0.6, sustain: 0.05, release: 0.8 }, volume: -14
+        }).connect(dly2);
+        const softKick = new Tone.MembraneSynth({
+          pitchDecay: 0.04, octaves: 3, envelope: { attack: 0.004, decay: 0.2, sustain: 0, release: 0.14 }, volume: -13
+        }).connect(lim);
+        for (let cyc = 0; cyc < 2; cyc++) {
+          const t0 = cyc * cycleDur;
+          chords.forEach(([b, , bn]) => bass.triggerAttackRelease(bn, '1m', t0 + b * beat));
+          melody.forEach(([b, n]) => bells.triggerAttackRelease(n, '4n', t0 + b * beat));
+          for (let b = 0; b < 16; b += 2) softKick.triggerAttackRelease('A1', '8n', t0 + b * beat);
         }
       }
     }
@@ -226,9 +226,18 @@ async function renderStem(name) {
 
   return { b64: encodeWavStereo(buf), cycleDur, sr: buf.sampleRate };
 }
-window.renderStem = renderStem;
+window.renderStemLayer = renderStemLayer;
 </script></body></html>
 """
+
+
+def write_stereo_wav(arr: np.ndarray, out_wav: Path, sr: int = SR):
+    pcm = np.clip(arr * 32767.0, -32768, 32767).astype(np.int16).tobytes()
+    with wave.open(str(out_wav), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm)
 
 
 def render_tone_stems(audio_dir: Path):
@@ -238,16 +247,16 @@ def render_tone_stems(audio_dir: Path):
     html_p = audio_dir / "_render_tone.html"
     html_p.write_text(HTML_TEMPLATE.replace("TONE_JS_URI", TONE_JS.as_uri()), encoding="utf-8")
 
+    layers: dict[tuple[str, str], np.ndarray] = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, args=["--autoplay-policy=no-user-gesture-required"])
         page = browser.new_page()
         page.goto(html_p.as_uri())
-        for name in ["groove_lofi", "neuro_tension", "sunrise_warm"]:
-            out_wav = stem_dir / f"{name}.wav"
-            print(f"[Tone.js] Rendering 48kHz stereo stem: {name}...", flush=True)
-            res = page.evaluate(f"window.renderStem('{name}')")
+        for name, part in STEM_JOBS:
+            print(f"[Tone.js] Rendering 48kHz stereo sub-stem: {name}_{part}...", flush=True)
+            res = page.evaluate(f"window.renderStemLayer('{name}', '{part}')")
             raw = base64.b64decode(res["b64"])
-            tmp = stem_dir / f"{name}_2cyc.wav"
+            tmp = stem_dir / f"_{name}_{part}_2cyc.wav"
             tmp.write_bytes(raw)
             with wave.open(str(tmp), "rb") as wf:
                 sr, nch = wf.getframerate(), wf.getnchannels()
@@ -258,16 +267,19 @@ def render_tone_stems(audio_dir: Path):
             if xf > 0 and len(seg) > xf * 2:
                 w = np.linspace(0.0, 1.0, xf)[:, None]
                 seg[:xf] = seg[:xf] * w + arr[cyc_n - xf:cyc_n] * (1.0 - w)
-            pcm = np.clip(seg * 32767.0, -32768, 32767).astype(np.int16).tobytes()
-            with wave.open(str(out_wav), "wb") as wf:
-                wf.setnchannels(nch)
-                wf.setsampwidth(2)
-                wf.setframerate(sr)
-                wf.writeframes(pcm)
             tmp.unlink(missing_ok=True)
-            print(f"  -> {out_wav.name} ({len(seg)/sr:.2f}s stereo seamless loop)", flush=True)
+            layers[(name, part)] = seg
+            write_stereo_wav(seg, stem_dir / f"{name}_{part}.wav", sr)
         browser.close()
     html_p.unlink(missing_ok=True)
+
+    # Also write full combined loops (groove_lofi.wav, neuro_tension.wav, sunrise_warm.wav)
+    for name, p1, p2 in [("groove_lofi", "base", "rhythm"), ("neuro_tension", "base", "drive"), ("sunrise_warm", "base", "lift")]:
+        a1, a2 = layers[(name, p1)], layers[(name, p2)]
+        n = min(len(a1), len(a2))
+        comb = np.clip(a1[:n] + a2[:n], -0.96, 0.96)
+        write_stereo_wav(comb, stem_dir / f"{name}.wav", SR)
+        print(f"  -> {name}.wav + {name}_{p1}.wav + {name}_{p2}.wav ({n/SR:.2f}s stereo)", flush=True)
 
 
 def build_earshot_sfx(audio_dir: Path):
@@ -282,7 +294,6 @@ def build_earshot_sfx(audio_dir: Path):
     spec_path = sfx_dir / "sfx_spec.json"
     spec = {
         "sounds": [
-            # Add or swap causal diegetic foley items here to match your product!
             {"name": "bed_office_room",  "sound": "room_tone/quiet",  "dur": 12.0, "loop": True},
             {"name": "bed_clock_tick",   "sound": "clock/ticktock",   "dur": 8.0,  "loop": True},
             {"name": "bed_morning_air",  "sound": "forest/morning",   "dur": 14.0, "loop": True},
@@ -316,7 +327,7 @@ def main():
     audio_dir = args.episode_dir / "audio"
     render_tone_stems(audio_dir)
     build_earshot_sfx(audio_dir)
-    print("[TONE.JS + EARSHOT DONE]", flush=True)
+    print("[TONE.JS EVOLVING STEMS + EARSHOT DONE]", flush=True)
 
 
 if __name__ == "__main__":

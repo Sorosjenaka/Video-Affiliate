@@ -9,7 +9,7 @@ Cuki, pull pembaruan terbaru dari repositori GitHub ini dulu sebelum mulai apa p
 https://github.com/Sorosjenaka/Video-Affiliate
 
 ### LANGKAH #0 (WAJIB & TIDAK BISA DITAWAR!)
-1. BACA `AGENTS.md` dan seluruh panduan `01`..`05` di repo ini.
+1. BACA `AGENTS.md` dan seluruh panduan `01`..`06` (termasuk `06_MARIO_JOOS_RETENTION_CHECKLIST.md` untuk Kill-Test Implied Repetition, Non-Progressive Scene, Wide Appeal, dan Evolusi Stem Tone.js!) di repo ini.
 2. TONTON LANGSUNG video master referensi:
    - `golden-reference/03_SAMPLE_SHORT_9x16_V3_AFFILIATE_MIDROLL_MASTER.mp4`
    - `golden-reference/04_QA_CONTACT_SHEET_V3_9x16.jpg`

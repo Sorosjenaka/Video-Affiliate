@@ -60,6 +60,7 @@ Video-Affiliate/
 ├── 03_AUDIO_TONEJS_EARSHOT_AND_VOICE_GUIDE.md      # VO 1.00x, Word-Sync, Tone.js, earshot & -14 LUFS
 ├── 04_REAL_PRODUCT_CUTOUT_AND_MIDROLL_GUIDE.md     # Foto Produk Asli, Zero-Halo Cutout & Struktur Mid-Roll
 ├── 05_QA_HARDGATE_CHECKLIST.md                     # SOP Audit Akhir Zero-Defect
+├── 06_MARIO_JOOS_RETENTION_CHECKLIST.md            # Mario Joos 6-Gate Retention (5-10s Value, Anti-Repetition, Wide Appeal, Evolving Stems)
 ├── .env.example                                    # Template API Key (salin ke .env.local)
 ├── requirements.txt                                # Dependensi Python & CLI
 ├── vendor/                                         # Aset offline siap pakai (Anton, ArchivoBlack, gsap, Tone.js)

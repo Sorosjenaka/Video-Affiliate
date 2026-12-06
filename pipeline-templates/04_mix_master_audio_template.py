@@ -1,6 +1,8 @@
 """04_mix_master_audio_template.py
-Mixes 100% Real 48kHz Stereo Tone.js BGM stems + 1.00x Natural VO + Sidechain VO Ducking
-+ True 0.70s Dead Silence Drop (-inf) + 35+ Layered earshot Film Kit & Causal Foley SFX
+Mario Joos Gate-5 Dynamic Stem Evolution Audio Mixer:
+Mixes 100% Real 48kHz Stereo Tone.js multi-layer stems (evolving moment-to-moment via stem addition/removal!)
++ 1.00x Natural VO + Sidechain VO Ducking + True 0.70s Dead Silence Drop (-inf)
++ 35+ Layered earshot Film Kit & Causal Diegetic Foley SFX
 -> Broadcast Master Audio (-14.0 LUFS, True Peak <= -1.5 dBTP).
 
 Usage:
@@ -89,27 +91,69 @@ def main():
     sm_sub = np.convolve(np.pad(act_sub, w_k, mode="edge"), kern, mode="valid")[:len(act_sub)]
     duck = np.interp(np.arange(tot_n), np.arange(len(sm_sub)) * step, 1.0 - 0.56 * sm_sub).astype(np.float32)
 
-    stems = {}
-    for name in ["groove_lofi", "neuro_tension", "sunrise_warm"]:
-        loop = load_stereo_48k(stem_dir / f"{name}.wav", audio_dir)
-        stems[name] = np.tile(loop, ((tot_n // len(loop)) + 2, 1))[:tot_n]
+    # Mario Joos Gate-5 Dynamic Stem Evolution: add/remove layers per beat instead of 1 static loop!
+    sub_names = [
+        "groove_lofi_base", "groove_lofi_rhythm",
+        "neuro_tension_base", "neuro_tension_drive",
+        "sunrise_warm_base", "sunrise_warm_lift",
+    ]
+    has_sub_stems = all((stem_dir / f"{n}.wav").exists() for n in sub_names)
 
-    i_b3a = int(round((tmap["B03A_BUILD"]["start"] - 0.10) * SR))
-    i_demo = int(round(demo_s * SR))
-    i_anti = int(round(antizonk_s * SR))
-    i_close = int(round(closing_s * SR))
-
-    env = {k: np.zeros(tot_n, dtype=np.float32) for k in stems}
-    env["groove_lofi"][:i_b3a] = 0.44
-    env["neuro_tension"][i_b3a:i_demo] = 0.46
-    env["groove_lofi"][i_demo:i_anti] = 0.42       # Clean sleek real-product demo groove
-    env["neuro_tension"][i_anti:i_close] = 0.38    # Honest Anti-Zonk alert tension
-    env["sunrise_warm"][i_close:] = 0.50           # Uplifting full-circle ending
+    def idx_t(sec: float) -> int:
+        return max(0, min(tot_n, int(round(sec * SR))))
 
     bgm_bus = np.zeros((tot_n, 2), dtype=np.float32)
-    xf_k = max(3, int(round(0.32 * SR / step)))
+    xf_k = max(3, int(round(0.28 * SR / step)))
     xf_kern = np.hanning(xf_k * 2 + 1).astype(np.float32)
     xf_kern /= xf_kern.sum()
+
+    if has_sub_stems:
+        stems = {}
+        for name in sub_names:
+            loop = load_stereo_48k(stem_dir / f"{name}.wav", audio_dir)
+            stems[name] = np.tile(loop, ((tot_n // len(loop)) + 2, 1))[:tot_n]
+        env = {k: np.zeros(tot_n, dtype=np.float32) for k in stems}
+
+        i_b2 = idx_t(tmap["B02_SWAGGER"]["start"] - 0.08)
+        i_b3a = idx_t(tmap["B03A_BUILD"]["start"] - 0.10)
+        i_b3_mid = idx_t(tmap["B03A_BUILD"]["start"] + tmap["B03A_BUILD"]["dur"] * 0.35)
+        i_b5 = idx_t(tmap["B05_REALIZE"]["start"] - 0.08)
+        i_demo = idx_t(demo_s)
+        i_feat1 = idx_t(trig["b6_cekung"] - 0.12)
+        i_stop = idx_t(trig["b6_stop"] - 0.08)
+        i_anti = idx_t(antizonk_s)
+        i_close = idx_t(closing_s)
+        i_cb = idx_t(trig["b8_besok"] - 0.15)
+
+        # Act 1: Intimate Rhodes base on Hook -> drop rhythm/bass in on Swagger!
+        env["groove_lofi_base"][:i_b3a] = 0.44
+        env["groove_lofi_rhythm"][i_b2:i_b3a] = 0.44
+        # Act 2: Dark drone base -> drive pulse builds into Drop -> Full on Shock -> strip drive on Realize!
+        env["neuro_tension_base"][i_b3a:i_demo] = 0.46
+        env["neuro_tension_drive"][i_b3_mid:i_b5] = 0.46
+        # Act 3: Clean product base -> add rhythm on Feature #1 & CTA -> strip rhythm on Open-Loop Stop Brake!
+        env["groove_lofi_base"][i_demo:i_anti] = 0.42
+        env["groove_lofi_rhythm"][i_feat1:i_stop] = 0.40
+        # Act 4: Anti-Zonk alert tension
+        env["neuro_tension_base"][i_anti:i_close] = 0.38
+        env["neuro_tension_drive"][i_anti:i_close] = 0.32
+        # Act 5: Warm sunrise base -> swell bass+bells+kick on Full-Circle Callback (Peak-End Rule!)
+        env["sunrise_warm_base"][i_close:] = 0.48
+        env["sunrise_warm_lift"][i_cb:] = 0.48
+        print("[AUDIO] Mario Joos Dynamic Multi-Layer Stem Evolution ACTIVE (6 isolated sub-stems)", flush=True)
+    else:
+        stems = {}
+        for name in ["groove_lofi", "neuro_tension", "sunrise_warm"]:
+            loop = load_stereo_48k(stem_dir / f"{name}.wav", audio_dir)
+            stems[name] = np.tile(loop, ((tot_n // len(loop)) + 2, 1))[:tot_n]
+        env = {k: np.zeros(tot_n, dtype=np.float32) for k in stems}
+        i_b3a, i_demo, i_anti, i_close = idx_t(tmap["B03A_BUILD"]["start"] - 0.10), idx_t(demo_s), idx_t(antizonk_s), idx_t(closing_s)
+        env["groove_lofi"][:i_b3a] = 0.44
+        env["neuro_tension"][i_b3a:i_demo] = 0.46
+        env["groove_lofi"][i_demo:i_anti] = 0.42
+        env["neuro_tension"][i_anti:i_close] = 0.38
+        env["sunrise_warm"][i_close:] = 0.50
+
     for k in stems:
         es = env[k][::step]
         esm = np.convolve(np.pad(es, xf_k, mode="edge"), xf_kern, mode="valid")[:len(es)]
@@ -121,7 +165,7 @@ def main():
     bgm_bus[-int(0.75 * SR):] *= np.linspace(1.0, 0.0, int(0.75 * SR))[:, None]
 
     # Enforce TRUE 0.70s Dead Silence Drop (-inf) right before Snap reveal
-    d0, d1 = int(round(drop_s * SR)), int(round(drop_e * SR))
+    d0, d1 = idx_t(drop_s), idx_t(drop_e)
     ramp = int(0.015 * SR)
     bgm_bus[max(0, d0 - ramp):d0] *= np.linspace(1.0, 0.0, min(ramp, d0))[:, None]
     bgm_bus[d0:d1] = 0.0
@@ -202,7 +246,7 @@ def main():
     place("whoosh_soft", trig["b8_besok"] - 0.10, 0.28)
 
     # Hard-zero 100% silence window during Drop #1
-    ds0, ds1 = int((drop_s + 0.015) * SR), int((drop_e - 0.025) * SR)
+    ds0, ds1 = idx_t(drop_s + 0.015), idx_t(drop_e - 0.025)
     bgm_bus[ds0:ds1] = 0.0
     sfx_bus[ds0:ds1] = 0.0
 
